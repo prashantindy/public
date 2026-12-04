@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Implementation Checklist — CX Cloud</title>
+<link rel="stylesheet" href="assets/brand.css"/>
+<link rel="stylesheet" href="assets/checklist.css"/>
+</head>
+<body class="checklist-page">
+<div class="site-brand-bar">
+  <img class="partner-logos" src="assets/brand/logos-bar.png" width="364" height="134" alt="Salesforce and Genesys"/>
+  <div class="brand-meta">CX Cloud · Implementation Checklist</div>
+</div>
+<header class="checklist-header">
+  <p class="eyebrow"><a href="index.html">← Back to guide index</a></p>
+  <h1>CX Cloud Implementation Checklist</h1>
+  <p class="subtitle">Track progress through the Genesys + Salesforce implementation guide. Progress is saved in this browser only. Time estimates assume an experienced admin in a typical sandbox (your org may vary).</p>
+  <div class="progress-wrap" aria-label="Overall progress">
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+    <p id="progress-label" class="progress-label">0 of 0 complete</p>
+    <p id="time-label" class="time-label"></p>
+  </div>
+  <p><button type="button" id="reset-checklist" class="btn-reset">Reset progress</button></p>
+</header>
+
+<main class="checklist">
+
+<section data-phase="planning">
+  <h2>Planning &amp; prerequisites <span class="section-estimate" aria-hidden="true"></span></h2>
+  <ul>
+    <li><label><input type="checkbox" data-id="plan-overview" data-estimate-min="20"/> <span class="item-text">Review <a href="sections/01-overview.html">Overview</a></span><span class="item-estimate">~20 min</span></label></li>
+    <li><label><input type="checkbox" data-id="plan-prereq" data-estimate-min="45"/> <span class="item-text">Review <a href="sections/02-prerequisites.html">Pre-requisites, limitations, and notes</a></span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="plan-packages" data-estimate-min="15"/> <span class="item-text">Confirm <a href="sections/03-available-packages.html">available packages</a> for your rollout</span><span class="item-estimate">~15 min</span></label></li>
+    <li><label><input type="checkbox" data-id="plan-deploy" data-estimate-min="30"/> <span class="item-text">Choose <a href="sections/04-supported-deployment-models.html">supported deployment model</a></span><span class="item-estimate">~30 min</span></label></li>
+  </ul>
+</section>
+
+<section data-phase="core">
+  <h2>Installation: Core package <span class="section-estimate" aria-hidden="true"></span></h2>
+  <p class="section-link"><a href="sections/05-installation-core.html">Open section →</a></p>
+  <ul>
+    <li><label><input type="checkbox" data-id="core-1" data-estimate-min="15"/> <span class="item-text">Step 1: Find the CX Cloud Core package</span><span class="item-estimate">~15 min</span></label></li>
+    <li><label><input type="checkbox" data-id="core-2" data-estimate-min="45"/> <span class="item-text">Step 2: Install the Core package</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="core-3" data-estimate-min="20"/> <span class="item-text">Step 3: Create Remote Site Settings</span><span class="item-estimate">~20 min</span></label></li>
+    <li><label><input type="checkbox" data-id="core-4" data-estimate-min="60"/> <span class="item-text">Step 4: Configure Client Credential OAuth</span><span class="item-estimate">~1 hr</span></label></li>
+  </ul>
+</section>
+
+<section data-phase="voice">
+  <h2>Installation: Voice package <span class="section-estimate" aria-hidden="true"></span></h2>
+  <p class="section-link"><a href="sections/06-installation-voice.html">Open section →</a></p>
+  <ul>
+    <li><label><input type="checkbox" data-id="voice-0" data-estimate-min="60"/> <span class="item-text">Step 0: Set up users and groups in Genesys</span><span class="item-estimate">~1 hr</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-1" data-estimate-min="15"/> <span class="item-text">Step 1: Find the package listing page</span><span class="item-estimate">~15 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-2" data-estimate-min="30"/> <span class="item-text">Step 2: Enable the proper settings</span><span class="item-estimate">~30 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-3" data-estimate-min="45"/> <span class="item-text">Step 3: Install the Voice package</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-4" data-estimate-min="90"/> <span class="item-text">Step 4: Create and configure Partner Telephony Contact Center</span><span class="item-estimate">~1.5 hr</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-5" data-estimate-min="30"/> <span class="item-text">Step 5: Create presence statuses</span><span class="item-estimate">~30 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-6" data-estimate-min="45"/> <span class="item-text">Step 6: Assign presence status to agents</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-7" data-estimate-min="45"/> <span class="item-text">Step 7: Assign contact center permissions to users</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-8" data-estimate-min="60"/> <span class="item-text">Step 8: Create a Partner Telephony Contact Center</span><span class="item-estimate">~1 hr</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-9" data-estimate-min="30"/> <span class="item-text">Step 9: Add users to the contact center</span><span class="item-estimate">~30 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-10" data-estimate-min="45"/> <span class="item-text">Step 10: Configure syncing status</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-11" data-estimate-min="60"/> <span class="item-text">Step 11: Configure field mapping</span><span class="item-estimate">~1 hr</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-12" data-estimate-min="15"/> <span class="item-text">Step 12: Add trusted URL</span><span class="item-estimate">~15 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-13" data-estimate-min="90"/> <span class="item-text">Step 13: Test voice integration</span><span class="item-estimate">~1.5 hr</span></label></li>
+  </ul>
+  <h3>Troubleshooting (if needed)</h3>
+  <ul>
+    <li><label><input type="checkbox" data-id="voice-ts-login" data-estimate-min="30"/> <span class="item-text">Review login issues</span><span class="item-estimate">~30 min</span></label></li>
+    <li><label><input type="checkbox" data-id="voice-ts-transcript" data-estimate-min="30"/> <span class="item-text">Review transcription issues</span><span class="item-estimate">~30 min</span></label></li>
+  </ul>
+</section>
+
+<section data-phase="digital">
+  <h2>Installation: Digital &amp; AI — Messaging <span class="section-estimate" aria-hidden="true"></span></h2>
+  <p class="section-link"><a href="sections/07-digital-ai-messaging.html">Open section →</a></p>
+  <ul>
+    <li><label><input type="checkbox" data-id="digital-0" data-estimate-min="45"/> <span class="item-text">Step 0: Configure agent permissions for Digital &amp; AI</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-1" data-estimate-min="45"/> <span class="item-text">Step 1: Install the Digital &amp; AI package</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-2" data-estimate-min="30"/> <span class="item-text">Step 2: Create service channels</span><span class="item-estimate">~30 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-3" data-estimate-min="45"/> <span class="item-text">Step 3: Assign field-level security</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-4" data-estimate-min="30"/> <span class="item-text">Step 4: Create / assign presence status</span><span class="item-estimate">~30 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-5" data-estimate-min="45"/> <span class="item-text">Step 5: Create presence configuration</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-6" data-estimate-min="45"/> <span class="item-text">Step 6: Create a routing configuration</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-7" data-estimate-min="20"/> <span class="item-text">Step 7: Create a backup queue for flows</span><span class="item-estimate">~20 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-8" data-estimate-min="120"/> <span class="item-text">Step 8: Create flows to route Experience to queue</span><span class="item-estimate">~2 hr</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-9" data-estimate-min="90"/> <span class="item-text">Step 9: Create record-triggered flow for record pop</span><span class="item-estimate">~1.5 hr</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-10" data-estimate-min="60"/> <span class="item-text">Step 10: Create record page for the Experience</span><span class="item-estimate">~1 hr</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-11" data-estimate-min="30"/> <span class="item-text">Step 11: Add the Digital and AI utility</span><span class="item-estimate">~30 min</span></label></li>
+    <li><label><input type="checkbox" data-id="digital-12" data-estimate-min="90"/> <span class="item-text">Step 12: Test messaging integration</span><span class="item-estimate">~1.5 hr</span></label></li>
+  </ul>
+</section>
+
+<section data-phase="transcription">
+  <h2>Configuring voice transcription <span class="section-estimate" aria-hidden="true"></span></h2>
+  <p class="section-link"><a href="sections/08-voice-transcription.html">Open section →</a></p>
+  <ul>
+    <li><label><input type="checkbox" data-id="trans-0" data-estimate-min="15"/> <span class="item-text">Step 0: Verify real-time transcription is enabled in Genesys Cloud</span><span class="item-estimate">~15 min</span></label></li>
+    <li><label><input type="checkbox" data-id="trans-1" data-estimate-min="45"/> <span class="item-text">Step 1: Configure transcription components on Voice Call record page</span><span class="item-estimate">~45 min</span></label></li>
+    <li><label><input type="checkbox" data-id="trans-2" data-estimate-min="20"/> <span class="item-text">Step 2: Set up Remote Site Settings for transcription</span><span class="item-estimate">~20 min</span></label></li>
+  </ul>
+</section>
+
+<section data-phase="appendix">
+  <h2>Appendix (reference) <span class="section-estimate" aria-hidden="true"></span></h2>
+  <p class="section-link"><a href="sections/09-appendix.html">Open section →</a></p>
+  <ul>
+    <li><label><input type="checkbox" data-id="app-presence-ui" data-estimate-min="10"/> <span class="item-text">Service Presence Status Access UI (profile variant)</span><span class="item-estimate">~10 min</span></label></li>
+    <li><label><input type="checkbox" data-id="app-fls" data-estimate-min="10"/> <span class="item-text">Field Level Security navigation (Digital &amp; AI)</span><span class="item-estimate">~10 min</span></label></li>
+    <li><label><input type="checkbox" data-id="app-presence-alt" data-estimate-min="10"/> <span class="item-text">Presence Status UI (alternate layout)</span><span class="item-estimate">~10 min</span></label></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="checklist-footer">
+  <p><a href="index.html">Guide index</a> · <a href="checklist.docx" class="download-docx" title="Download checklist (.docx)" aria-label="Download checklist (.docx)"><img src="assets/download.svg" width="24" height="24" alt=""/></a> · <a href="checklist-md.html">Printable view</a></p>
+</footer>
+<footer class="site-footer">Confidential <span class="genesys-mark" aria-hidden="true"></span> CX Cloud from Genesys and Salesforce</footer>
+
+<script src="assets/checklist.js"></script>
+</body>
+</html>
