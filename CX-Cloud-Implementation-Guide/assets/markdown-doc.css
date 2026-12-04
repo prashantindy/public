@@ -1,0 +1,165 @@
+/* Printable checklist view (checklist-md.html); export via export_checklist.py */
+@import url("brand.css");
+
+body.md-doc {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  background: var(--bg);
+}
+
+.md-doc .doc-nav {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.md-doc .doc-hero {
+  text-align: left;
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f7fbff 55%, #fff8f5 100%);
+  color: var(--cx-navy);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(34, 46, 60, 0.1);
+  border-top: 6px solid transparent;
+  border-image: linear-gradient(90deg, var(--cx-sf-blue), var(--cx-genesys-orange)) 1;
+}
+
+.md-doc .doc-hero .partner-logos {
+  height: 40px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.md-doc .doc-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+
+.md-doc .doc-hero .tagline {
+  margin: 0 0 1rem;
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+.md-doc .doc-hero .doc-links a {
+  color: var(--cx-sf-blue);
+  margin: 0 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.md-doc .callout {
+  background: #fff8e6;
+  border-left: 4px solid #e6a700;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+}
+
+.md-doc .callout strong {
+  color: #8a6500;
+}
+
+.md-doc .summary-card {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.md-doc .summary-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.md-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.md-doc th,
+.md-doc td {
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+.md-doc th {
+  background: #f0f4f7;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.md-doc td.num,
+.md-doc th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.md-doc td.check {
+  width: 2.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.md-doc section.phase {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.md-doc section.phase h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.md-doc .phase-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #eef2f5;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+.md-doc .guide-link {
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.md-doc h3.sub {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.md-doc .estimate-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0f4660;
+  background: #e8f1f6;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.md-doc footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}

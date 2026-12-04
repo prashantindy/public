@@ -1,0 +1,163 @@
+.checklist-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.checklist-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(34, 46, 60, 0.06);
+  box-shadow: 0 4px 18px rgba(34, 46, 60, 0.06);
+}
+
+.checklist-header h1 {
+  font-size: 1.75rem;
+  color: var(--cx-navy, var(--accent));
+  margin: 0.25rem 0 0.5rem;
+}
+
+.checklist-header .subtitle {
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+
+.progress-wrap {
+  margin-bottom: 1rem;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #d0d4d9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--cx-sf-blue, #0a5eb2), var(--cx-genesys-orange, #ff4f1f));
+  transition: width 0.25s ease;
+}
+
+.progress-label,
+.time-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+}
+
+.time-label {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.btn-reset {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #c5c9ce;
+  border-radius: 6px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  border-color: var(--accent);
+}
+
+.checklist section {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.checklist section h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+}
+
+.section-estimate {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.checklist section h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.section-link {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.checklist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checklist li {
+  margin: 0.35rem 0;
+}
+
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding: 0.35rem 0.25rem;
+  border-radius: 4px;
+}
+
+.checklist .item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist .item-estimate {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-left: 0.5rem;
+}
+
+.checklist label:hover {
+  background: #f4f6f8;
+}
+
+.checklist label.done .item-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.checklist label.done .item-estimate {
+  opacity: 0.65;
+  text-decoration: none;
+}
+
+.checklist input[type="checkbox"] {
+  margin-top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.checklist-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

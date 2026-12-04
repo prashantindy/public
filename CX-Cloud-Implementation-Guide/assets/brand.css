@@ -1,0 +1,231 @@
+/* CX Cloud pitch deck brand theme (Genesys + Salesforce) */
+@import url("site.css");
+
+:root {
+  --cx-cream: #f9f8f6;
+  --cx-cream-deep: #f3f1ed;
+  --cx-navy: #222e3c;
+  --cx-navy-soft: #2d3a4a;
+  --cx-sf-blue: #0a5eb2;
+  --cx-sf-blue-dark: #084a8c;
+  --cx-genesys-orange: #ff4f1f;
+  --cx-title-band: #d4e3ef;
+  --cx-muted: #5c6773;
+
+  --bg: var(--cx-cream);
+  --paper: #ffffff;
+  --text: var(--cx-navy);
+  --accent: var(--cx-navy);
+  --muted: var(--cx-muted);
+  --link: var(--cx-sf-blue);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--cx-cream);
+  background-image:
+    linear-gradient(180deg, rgba(249, 248, 246, 0.82) 0%, rgba(249, 248, 246, 0.9) 100%),
+    url("page-background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+  background-attachment: scroll;
+}
+
+a:hover {
+  color: var(--cx-sf-blue-dark);
+}
+
+a.download-docx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  padding: 0.15rem;
+  border-radius: 4px;
+  line-height: 0;
+  color: var(--cx-sf-blue);
+  text-decoration: none;
+}
+
+a.download-docx:hover {
+  color: var(--cx-sf-blue-dark);
+  background: rgba(10, 94, 178, 0.1);
+}
+
+a.download-docx img,
+a.download-docx svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
+}
+
+/* Shared brand chrome */
+.site-brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 3px solid var(--cx-genesys-orange);
+  backdrop-filter: blur(6px);
+}
+
+.site-brand-bar img.partner-logos {
+  height: 42px;
+  width: auto;
+  max-width: min(420px, 70vw);
+  object-fit: contain;
+}
+
+.site-brand-bar .brand-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1rem 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid rgba(34, 46, 60, 0.08);
+}
+
+.site-footer .genesys-mark {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cx-genesys-orange);
+  margin: 0 0.35rem;
+  vertical-align: middle;
+}
+
+/* Index pitch-deck hero */
+.index-page {
+  max-width: 1080px;
+}
+
+.index-hero.deck-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.75rem 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f7fbff 55%, #fff8f5 100%);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(34, 46, 60, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.index-hero.deck-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--cx-sf-blue), var(--cx-genesys-orange));
+}
+
+.deck-hero-copy .eyebrow {
+  color: var(--cx-genesys-orange);
+  font-weight: 700;
+}
+
+.deck-hero-copy h1 {
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  line-height: 1.15;
+  color: var(--cx-navy);
+  margin: 0 0 0.75rem;
+}
+
+.deck-hero-copy .deck-tagline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cx-sf-blue);
+  line-height: 1.45;
+  margin: 0 0 0.35rem;
+}
+
+.deck-hero-copy .subtitle {
+  color: var(--muted);
+}
+
+.deck-hero-photo {
+  margin: 0;
+  border-radius: 999px 999px 32px 32px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(10, 94, 178, 0.18);
+  background: var(--cx-cream-deep);
+}
+
+.deck-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.quick-links,
+.detailed-toc,
+.title-preview {
+  border: 1px solid rgba(34, 46, 60, 0.06);
+}
+
+.checklist-promo {
+  background: linear-gradient(90deg, rgba(212, 227, 239, 0.65), rgba(255, 255, 255, 0.9));
+  border-left-color: var(--cx-sf-blue);
+}
+
+.quick-links h2,
+.detailed-toc h2,
+.page-header h1 {
+  color: var(--cx-navy);
+}
+
+/* Section pages */
+body.section-page .page-header {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(34, 46, 60, 0.08);
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cx-genesys-orange), var(--cx-sf-blue));
+}
+
+@media (max-width: 860px) {
+  .index-hero.deck-hero {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+
+  .deck-hero-photo {
+    order: -1;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .site-brand-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-brand-bar .brand-meta {
+    text-align: left;
+    white-space: normal;
+  }
+}

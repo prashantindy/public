@@ -1,0 +1,159 @@
+/* Shared layout for split implementation guide */
+:root {
+  --bg: #e8eaed;
+  --paper: #fff;
+  --text: #1a1a1a;
+  --accent: #0f4660;
+  --muted: #585858;
+  --link: #0b5cab;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link);
+}
+
+/* Index */
+.index-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.index-hero {
+  margin-bottom: 2rem;
+}
+
+.index-hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.index-hero h1 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.index-hero .subtitle {
+  color: var(--muted);
+  margin: 0;
+}
+
+.title-preview {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.quick-links,
+.detailed-toc {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.checklist-promo {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: #eef4f8;
+  border-radius: 6px;
+  border-left: 4px solid var(--accent);
+}
+
+.quick-links h2,
+.detailed-toc h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.section-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.section-list li {
+  margin: 0.5rem 0;
+}
+
+.toc-tree ul {
+  margin: 0.25rem 0 0.25rem 1.25rem;
+  padding: 0;
+  list-style: disc;
+}
+
+.toc-tree > ul {
+  margin-left: 0;
+  list-style: none;
+  padding-left: 0;
+}
+
+.toc-tree > ul > li {
+  margin: 0.65rem 0;
+}
+
+.full-doc {
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Section pages */
+.page-header,
+.page-footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.35rem;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}
+
+.section-nav {
+  font-size: 0.9rem;
+}
+
+.section-nav .sep {
+  color: #999;
+  margin: 0 0.35rem;
+}
+
+.pdf-pages {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+/* Preserve pdftohtml page layout */
+.pdf-pages > div[id^="page"] {
+  background: var(--paper);
+  margin: 1.5rem auto;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.pdf-pages p {
+  margin: 0;
+  padding: 0;
+}
