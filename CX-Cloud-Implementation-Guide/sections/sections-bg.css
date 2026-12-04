@@ -1,0 +1,6 @@
+/* Background image path for section pages (file:// + sections/ folder) */
+body {
+  background-image:
+    linear-gradient(180deg, rgba(249, 248, 246, 0.82) 0%, rgba(249, 248, 246, 0.9) 100%),
+    url("../assets/page-background.jpg");
+}

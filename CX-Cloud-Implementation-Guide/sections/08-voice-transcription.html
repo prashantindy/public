@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Configuring Voice Transcription — CX Cloud Implementation Guide</title>
+<link rel="stylesheet" href="../assets/brand.css"/>
+<link rel="stylesheet" href="sections-bg.css"/>
+</head>
+<body class="section-page">
+<div class="site-brand-bar">
+  <img class="partner-logos" src="../assets/brand/logos-bar.png" width="364" height="134" alt="Salesforce and Genesys"/>
+  <div class="brand-meta">CX Cloud · Implementation Guide</div>
+</div>
+<header class="page-header">
+  <h1>Configuring Voice Transcription</h1>
+  <nav class="section-nav"><a href="../index.html">Index</a> <span class="sep">|</span> <a href="07-digital-ai-messaging.html">Previous</a> <span class="sep">|</span> <a href="09-appendix.html">Next</a> <span class="sep">|</span> <a href="../implementation-guide.html">Full document</a></nav>
+</header>
+<main class="pdf-pages">
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft6538{font-size:21px;line-height:29px;font-family:IOAMIH+Aptos;color:#0f4660;}
+-->
+</style>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<!-- Page 65 -->
+<a name="65"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft6538{font-size:21px;line-height:29px;font-family:IOAMIH+Aptos;color:#0f4660;}
+-->
+</style>
+<div id="page65-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide065.png" alt="background image"/>
+<p style="position:absolute;top:448px;left:810px;white-space:nowrap" class="ft653">&#160;</p>
+<p style="position:absolute;top:479px;left:108px;white-space:nowrap" class="ft6533">Conﬁguring&#160;</p>
+<p style="position:absolute;top:479px;left:222px;white-space:nowrap" class="ft6525">Voice&#160;Transcription&#160;&#160;</p>
+<p style="position:absolute;top:526px;left:108px;white-space:nowrap" class="ft6538">Step&#160;0:&#160;Verify&#160;that&#160;Real&#160;Time&#160;Transcription&#160;is&#160;enabled&#160;in&#160;your&#160;Genesys&#160;Cloud&#160;<br/>Org</p>
+<p style="position:absolute;top:555px;left:140px;white-space:nowrap" class="ft6517">&#160;</p>
+<p style="position:absolute;top:591px;left:108px;white-space:nowrap" class="ft6511">There&#160;are&#160;a&#160;few&#160;different licensing&#160;models&#160;to&#160;enable&#160;transcription&#160;in&#160;Genesys&#160;Cloud:</p>
+<p style="position:absolute;top:591px;left:752px;white-space:nowrap" class="ft653">&#160;</p>
+<p style="position:absolute;top:629px;left:135px;white-space:nowrap" class="ft653">1.</p>
+<p style="position:absolute;top:628px;left:150px;white-space:nowrap" class="ft652">&#160;</p>
+<p style="position:absolute;top:629px;left:162px;white-space:nowrap" class="ft653">GC 3&#160;</p>
+<p style="position:absolute;top:654px;left:135px;white-space:nowrap" class="ft653">2.</p>
+<p style="position:absolute;top:654px;left:150px;white-space:nowrap" class="ft652">&#160;</p>
+<p style="position:absolute;top:654px;left:162px;white-space:nowrap" class="ft6511">GC&#160;1&#160;/&#160;2&#160;+&#160;WEM&#160;Add</p>
+<p style="position:absolute;top:654px;left:315px;white-space:nowrap" class="ft653">-</p>
+<p style="position:absolute;top:654px;left:321px;white-space:nowrap" class="ft6511">On</p>
+<p style="position:absolute;top:654px;left:345px;white-space:nowrap" class="ft653">&#160;</p>
+<p style="position:absolute;top:680px;left:135px;white-space:nowrap" class="ft653">3.</p>
+<p style="position:absolute;top:679px;left:150px;white-space:nowrap" class="ft652">&#160;</p>
+<p style="position:absolute;top:680px;left:162px;white-space:nowrap" class="ft6511">GC&#160;1&#160;/&#160;2&#160;+&#160;STA&#160;Add</p>
+<p style="position:absolute;top:680px;left:303px;white-space:nowrap" class="ft653">-</p>
+<p style="position:absolute;top:680px;left:309px;white-space:nowrap" class="ft6511">On</p>
+<p style="position:absolute;top:680px;left:332px;white-space:nowrap" class="ft653">&#160;</p>
+<p style="position:absolute;top:717px;left:108px;white-space:nowrap" class="ft6511">You&#160;will&#160;also&#160;need&#160;to&#160;ensure&#160;that&#160;the&#160;</p>
+<p style="position:absolute;top:717px;left:389px;white-space:nowrap" class="ft653">transcription is&#160;set&#160;to&#160;Low Latency&#160;Mode&#160;in Genesys&#160;</p>
+<p style="position:absolute;top:743px;left:108px;white-space:nowrap" class="ft653">Cloud.&#160;</p>
+<p style="position:absolute;top:780px;left:108px;white-space:nowrap" class="ft6517">Step&#160;1:&#160;</p>
+<p style="position:absolute;top:780px;left:175px;white-space:nowrap" class="ft6523">Conﬁguring&#160;Transcription&#160;Components&#160;on&#160;the&#160;Voice&#160;Call&#160;Record&#160;Page</p>
+<p style="position:absolute;top:780px;left:798px;white-space:nowrap" class="ft6517">&#160;</p>
+<p style="position:absolute;top:816px;left:108px;white-space:nowrap" class="ft6511">There&#160;are&#160;</p>
+<p style="position:absolute;top:816px;left:183px;white-space:nowrap" class="ft653">three&#160;components&#160;required&#160;in&#160;order&#160;to&#160;retrieve the utterance from&#160;Genesys&#160;Cloud&#160;</p>
+<p style="position:absolute;top:841px;left:108px;white-space:nowrap" class="ft653">to&#160;pass&#160;onto&#160;Salesforce’s&#160;Enhanced Conversation&#160;object&#160;</p>
+<p style="position:absolute;top:879px;left:135px;white-space:nowrap" class="ft653">a.</p>
+<p style="position:absolute;top:878px;left:150px;white-space:nowrap" class="ft652">&#160;</p>
+<p style="position:absolute;top:879px;left:162px;white-space:nowrap" class="ft6511">CX Cloud&#160;Voice&#160;Transcrip</p>
+<p style="position:absolute;top:879px;left:356px;white-space:nowrap" class="ft653">t&#160;</p>
+<p style="position:absolute;top:904px;left:135px;white-space:nowrap" class="ft653">b.</p>
+<p style="position:absolute;top:904px;left:150px;white-space:nowrap" class="ft652">&#160;</p>
+<p style="position:absolute;top:904px;left:162px;white-space:nowrap" class="ft6511">Genesys&#160;Cloud&#160;Einstein&#160;Assist</p>
+<p style="position:absolute;top:904px;left:396px;white-space:nowrap" class="ft653">&#160;</p>
+<p style="position:absolute;top:930px;left:135px;white-space:nowrap" class="ft653">c.</p>
+<p style="position:absolute;top:929px;left:150px;white-space:nowrap" class="ft652">&#160;</p>
+<p style="position:absolute;top:930px;left:162px;white-space:nowrap" class="ft653">Enhanced Conversation&#160;</p>
+<p style="position:absolute;top:967px;left:108px;white-space:nowrap" class="ft653">&#160;</p>
+<p style="position:absolute;top:1004px;left:135px;white-space:nowrap" class="ft653">1.</p>
+<p style="position:absolute;top:1004px;left:150px;white-space:nowrap" class="ft652">&#160;</p>
+<p style="position:absolute;top:1004px;left:162px;white-space:nowrap" class="ft6511">Navigate&#160;to&#160;Setup&#160;&gt;&#160;App&#160;manager&#160;&gt;&#160;Voice&#160;Call&#160;&gt;&#160;Lightning&#160;record&#160;pages&#160;&gt;&#160;Edit&#160;</p>
+<p style="position:absolute;top:1030px;left:162px;white-space:nowrap" class="ft653">voicecall&#160;record&#160;page&#160;</p>
+</div>
+<!-- Page 66 -->
+<a name="66"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page66-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide066.png" alt="background image"/>
+<p style="position:absolute;top:107px;left:135px;white-space:nowrap" class="ft663">2.</p>
+<p style="position:absolute;top:106px;left:150px;white-space:nowrap" class="ft662">&#160;</p>
+<p style="position:absolute;top:107px;left:162px;white-space:nowrap" class="ft6611">Drag&#160;and&#160;drop&#160;both&#160;the&#160;CX Cloud&#160;Voice&#160;Transcript</p>
+<p style="position:absolute;top:107px;left:543px;white-space:nowrap" class="ft663">&#160;(invisible&#160;component)&#160;and&#160;</p>
+<p style="position:absolute;top:132px;left:162px;white-space:nowrap" class="ft663">Enhanced conversation&#160;</p>
+<p style="position:absolute;top:158px;left:135px;white-space:nowrap" class="ft663">3.</p>
+<p style="position:absolute;top:157px;left:150px;white-space:nowrap" class="ft662">&#160;</p>
+<p style="position:absolute;top:158px;left:162px;white-space:nowrap" class="ft6611">Add&#160;Genesys&#160;Cloud&#160;Einstein&#160;Assist onto&#160;the&#160;voice&#160;call&#160;record&#160;page</p>
+<p style="position:absolute;top:158px;left:671px;white-space:nowrap" class="ft663">&#160;</p>
+<p style="position:absolute;top:183px;left:189px;white-space:nowrap" class="ft663">a.</p>
+<p style="position:absolute;top:183px;left:204px;white-space:nowrap" class="ft662">&#160;</p>
+<p style="position:absolute;top:183px;left:216px;white-space:nowrap" class="ft6611">add&#160;the&#160;contents&#160;of&#160;your&#160;PRIVATE&#160;KEY&#160;generated&#160;earlier&#160;in&#160;the&#160;installation&#160;in&#160;</p>
+<p style="position:absolute;top:209px;left:216px;white-space:nowrap" class="ft663">the private key&#160;section&#160;</p>
+<p style="position:absolute;top:234px;left:189px;white-space:nowrap" class="ft663">b.</p>
+<p style="position:absolute;top:233px;left:204px;white-space:nowrap" class="ft662">&#160;</p>
+<p style="position:absolute;top:234px;left:216px;white-space:nowrap" class="ft663">Set your&#160;contact&#160;center&#160;to&#160;the&#160;one&#160;</p>
+<p style="position:absolute;top:234px;left:481px;white-space:nowrap" class="ft6611">conﬁgured&#160;earlier&#160;in&#160;this&#160;installation</p>
+<p style="position:absolute;top:234px;left:759px;white-space:nowrap" class="ft663">&#160;</p>
+<p style="position:absolute;top:259px;left:247px;white-space:nowrap" class="ft663">i.</p>
+<p style="position:absolute;top:259px;left:257px;white-space:nowrap" class="ft662">&#160;</p>
+<p style="position:absolute;top:259px;left:270px;white-space:nowrap" class="ft6611">The&#160;Genesys&#160;Cloud&#160;Einstein&#160;Assist,&#160;despite&#160;its&#160;name,&#160;has&#160;nothing&#160;to&#160;</p>
+<p style="position:absolute;top:285px;left:270px;white-space:nowrap" class="ft6612">do&#160;with&#160;Einstein,&#160;but&#160;is&#160;still&#160;required to&#160;link&#160;what’s&#160;needed from&#160;<br/>Genesys.&#160;&#160;</p>
+<p style="position:absolute;top:336px;left:243px;white-space:nowrap" class="ft663">ii.</p>
+<p style="position:absolute;top:335px;left:256px;white-space:nowrap" class="ft662">&#160;</p>
+<p style="position:absolute;top:336px;left:270px;white-space:nowrap" class="ft6613">You&#160;can&#160;ignore&#160;the&#160;Trained&#160;ModellID&#160;and&#160;Email&#160;ID&#160;as&#160;these&#160;are&#160;legacy&#160;<br/>ﬁelds&#160;when&#160;Einstein&#160;required&#160;Salesforce&#160;APIs</p>
+<p style="position:absolute;top:361px;left:617px;white-space:nowrap" class="ft663">,&#160;however,&#160;please&#160;make&#160;</p>
+<p style="position:absolute;top:387px;left:270px;white-space:nowrap" class="ft663">sure&#160;that&#160;the&#160;</p>
+<p style="position:absolute;top:387px;left:371px;white-space:nowrap" class="ft6627"><b>Private&#160;Key&#160;value&#160;is&#160;the&#160;same&#160;one&#160;from&#160;the&#160;Integration&#160;</b></p>
+<p style="position:absolute;top:412px;left:270px;white-space:nowrap" class="ft6627"><b>that&#160;was&#160;up&#160;for&#160;the&#160;voice&#160;package</b></p>
+<p style="position:absolute;top:412px;left:541px;white-space:nowrap" class="ft663">&#160;</p>
+<p style="position:absolute;top:876px;left:587px;white-space:nowrap" class="ft663">&#160;</p>
+</div>
+<!-- Page 67 -->
+<a name="67"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page67-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide067.png" alt="background image"/>
+<p style="position:absolute;top:457px;left:555px;white-space:nowrap" class="ft673">&#160;</p>
+<p style="position:absolute;top:490px;left:108px;white-space:nowrap" class="ft6717">Step 2:&#160;Set&#160;up&#160;Remote&#160;Site&#160;Settings&#160;&#160;</p>
+<p style="position:absolute;top:525px;left:108px;white-space:nowrap" class="ft673">Go&#160;to&#160;setup,&#160;and in&#160;the&#160;Quick&#160;Find&#160;box&#160;type&#160;in&#160;remote&#160;site&#160;settings&#160;</p>
+<p style="position:absolute;top:563px;left:108px;white-space:nowrap" class="ft673">Click New&#160;Remote Site&#160;and&#160;enter&#160;in the&#160;desired name.&#160;</p>
+<p style="position:absolute;top:600px;left:108px;white-space:nowrap" class="ft673">Modify your&#160;Salesforce&#160;domain&#160;URL&#160;by&#160;replacing&#160;lightning.force.com&#160;with&#160;.my.salesforce-</p>
+<p style="position:absolute;top:626px;left:108px;white-space:nowrap" class="ft6711">scrt.com.&#160;Your&#160;current&#160;domain&#160;URL&#160;format&#160;</p>
+<p style="position:absolute;top:626px;left:438px;white-space:nowrap" class="ft673">is&#160;https://xxxx.lightning.force.com&#160;and&#160;the&#160;</p>
+<p style="position:absolute;top:651px;left:108px;white-space:nowrap" class="ft6711">modiﬁed&#160;domain&#160;URL&#160;is</p>
+<p style="position:absolute;top:651px;left:292px;white-space:nowrap" class="ft673">&#160;https://xxxx.my.salesforce-scrt.com.&#160;</p>
+<p style="position:absolute;top:689px;left:108px;white-space:nowrap" class="ft673">Click&#160;Save&#160;</p>
+<p style="position:absolute;top:726px;left:108px;white-space:nowrap" class="ft6711">Notes:&#160;You&#160;can&#160;bypass&#160;all&#160;of&#160;the&#160;Digital&#160;and&#160;AI&#160;installation&#160;if&#160;you&#160;just&#160;need&#160;</p>
+<p style="position:absolute;top:726px;left:672px;white-space:nowrap" class="ft673">transcription by&#160;</p>
+<p style="position:absolute;top:752px;left:108px;white-space:nowrap" class="ft673">following&#160;this&#160;section&#160;as&#160;well&#160;as&#160;</p>
+<p style="position:absolute;top:752px;left:354px;white-space:nowrap" class="ft6711">setting&#160;up&#160;the&#160;Digital&#160;and&#160;AI&#160;Utility&#160;in&#160;your&#160;contact&#160;center&#160;</p>
+<p style="position:absolute;top:777px;left:108px;white-space:nowrap" class="ft673">app.&#160;</p>
+<p style="position:absolute;top:814px;left:108px;white-space:nowrap" class="ft672">&#160;</p>
+<p style="position:absolute;top:815px;left:324px;white-space:nowrap" class="ft673">&#160;</p>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="section-nav"><a href="../index.html">Index</a> <span class="sep">|</span> <a href="07-digital-ai-messaging.html">Previous</a> <span class="sep">|</span> <a href="09-appendix.html">Next</a> <span class="sep">|</span> <a href="../implementation-guide.html">Full document</a></nav>
+</footer>
+<footer class="site-footer">Confidential <span class="genesys-mark" aria-hidden="true"></span> CX Cloud from Genesys and Salesforce</footer>
+</body>
+</html>

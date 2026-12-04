@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Configuring Genesys Cloud Messaging as an Experience Object in Salesforce — CX Cloud Implementation Guide</title>
+<link rel="stylesheet" href="../assets/brand.css"/>
+<link rel="stylesheet" href="sections-bg.css"/>
+</head>
+<body class="section-page">
+<div class="site-brand-bar">
+  <img class="partner-logos" src="../assets/brand/logos-bar.png" width="364" height="134" alt="Salesforce and Genesys"/>
+  <div class="brand-meta">CX Cloud · Implementation Guide</div>
+</div>
+<header class="page-header">
+  <h1>Configuring Genesys Cloud Messaging as an Experience Object in Salesforce</h1>
+  <nav class="section-nav"><a href="../index.html">Index</a> <span class="sep">|</span> <a href="06-installation-voice.html">Previous</a> <span class="sep">|</span> <a href="08-voice-transcription.html">Next</a> <span class="sep">|</span> <a href="../implementation-guide.html">Full document</a></nav>
+</header>
+<main class="pdf-pages">
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft4533{font-size:24px;font-family:THPAGL+AptosDisplay;color:#0f4660;}
+-->
+</style>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft5834{font-size:16px;font-family:GBXQGL+SymbolMT;color:#22395d;}
+	.ft5835{font-size:16px;font-family:JANNWF+ArialMT;color:#22395d;}
+	.ft5836{font-size:16px;font-family:NWHGAX+Roboto;color:#22395d;}
+-->
+</style>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft6137{font-size:18px;font-family:HNKWUJ+Wingdings;color:#000000;}
+-->
+</style>
+<!-- Page 45 -->
+<a name="45"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft4533{font-size:24px;font-family:THPAGL+AptosDisplay;color:#0f4660;}
+-->
+</style>
+<div id="page45-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide045.png" alt="background image"/>
+<p style="position:absolute;top:106px;left:108px;white-space:nowrap" class="ft4510">Installation:&#160;Digital&#160;and AI&#160;Package&#160;</p>
+<p style="position:absolute;top:161px;left:108px;white-space:nowrap" class="ft4533">Conﬁguring&#160;</p>
+<p style="position:absolute;top:161px;left:222px;white-space:nowrap" class="ft4525">Genesys&#160;Cloud&#160;Messaging&#160;as&#160;an&#160;Experience&#160;Object&#160;in&#160;</p>
+<p style="position:absolute;top:195px;left:108px;white-space:nowrap" class="ft4525">Salesforce&#160;</p>
+<p style="position:absolute;top:241px;left:108px;white-space:nowrap" class="ft4523">Step&#160;0:&#160;Agent Permissions&#160;for&#160;the&#160;Digital&#160;&amp;&#160;AI&#160;Package</p>
+<p style="position:absolute;top:241px;left:587px;white-space:nowrap" class="ft4517">&#160;</p>
+<p style="position:absolute;top:277px;left:108px;white-space:nowrap" class="ft453">Most&#160;of the&#160;steps&#160;below will&#160;be&#160;repeated for&#160;both digital&#160;(chat)&#160;and&#160;email&#160;</p>
+<p style="position:absolute;top:314px;left:108px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:352px;left:108px;white-space:nowrap" class="ft4511">Assign&#160;the&#160;following&#160;permissions</p>
+<p style="position:absolute;top:352px;left:361px;white-space:nowrap" class="ft453">&#160;within Genesys&#160;Cloud&#160;for&#160;the&#160;agents&#160;to&#160;use&#160;Salesforce&#160;</p>
+<p style="position:absolute;top:377px;left:108px;white-space:nowrap" class="ft4511">Einstein’s&#160;Next Best Action&#160;during&#160;chat and&#160;email&#160;interactions:</p>
+<p style="position:absolute;top:377px;left:586px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:416px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:415px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:416px;left:162px;white-space:nowrap" class="ft4511">Conversation&#160;&gt;&#160;Communication&#160;&gt;&#160;Blindtransfer</p>
+<p style="position:absolute;top:416px;left:525px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:443px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:442px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:442px;left:162px;white-space:nowrap" class="ft453">Conversation&#160;&gt;&#160;Message&#160;&gt;&#160;Create&#160;</p>
+<p style="position:absolute;top:469px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:469px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:469px;left:162px;white-space:nowrap" class="ft453">Conversation&#160;&gt;&#160;Message&#160;&gt;&#160;View&#160;</p>
+<p style="position:absolute;top:496px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:495px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:496px;left:162px;white-space:nowrap" class="ft4511">Conversation&#160;&gt;&#160;Participant&#160;&gt;&#160;Wrapup</p>
+<p style="position:absolute;top:496px;left:445px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:522px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:522px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:522px;left:162px;white-space:nowrap" class="ft453">Conversation&#160;&gt;&#160;</p>
+<p style="position:absolute;top:522px;left:282px;white-space:nowrap" class="ft4511">Webmessaging&#160;&gt;&#160;Create</p>
+<p style="position:absolute;top:522px;left:470px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:549px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:548px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:549px;left:162px;white-space:nowrap" class="ft4511">Conversation&#160;&gt;&#160;Webmessaging&#160;&gt;&#160;View</p>
+<p style="position:absolute;top:549px;left:455px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:576px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:575px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:576px;left:162px;white-space:nowrap" class="ft4511">Directory&#160;&gt;&#160;User&#160;&gt;&#160;View</p>
+<p style="position:absolute;top:576px;left:341px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:602px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:602px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:602px;left:162px;white-space:nowrap" class="ft453">Externalcontacts&#160;&gt;&#160;Contact&#160;&gt;&#160;View&#160;</p>
+<p style="position:absolute;top:629px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:628px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:629px;left:162px;white-space:nowrap" class="ft453">Messaging&#160;&gt;&#160;Supported Content&#160;&gt;&#160;View&#160;</p>
+<p style="position:absolute;top:656px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:655px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:656px;left:162px;white-space:nowrap" class="ft453">Routing &gt; Queue&#160;&gt; Search&#160;</p>
+<p style="position:absolute;top:693px;left:108px;white-space:nowrap" class="ft4511">To&#160;use&#160;canned&#160;responses,&#160;assign&#160;these&#160;permissions&#160;additionally:</p>
+<p style="position:absolute;top:693px;left:607px;white-space:nowrap" class="ft453">&#160;</p>
+<p style="position:absolute;top:732px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:731px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:732px;left:162px;white-space:nowrap" class="ft453">Responses&#160;&gt;&#160;Library&#160;&gt;&#160;View&#160;</p>
+<p style="position:absolute;top:758px;left:135px;white-space:nowrap" class="ft4514">•</p>
+<p style="position:absolute;top:758px;left:143px;white-space:nowrap" class="ft452">&#160;</p>
+<p style="position:absolute;top:758px;left:162px;white-space:nowrap" class="ft453">Responses &gt;&#160;Response&#160;&gt;&#160;View&#160;</p>
+<p style="position:absolute;top:796px;left:108px;white-space:nowrap" class="ft4523">Step&#160;1:&#160;Install&#160;the&#160;Digital&#160;&amp;&#160;AI&#160;Package</p>
+<p style="position:absolute;top:796px;left:447px;white-space:nowrap" class="ft4517">&#160;</p>
+<p style="position:absolute;top:831px;left:108px;white-space:nowrap" class="ft4511">Find&#160;the&#160;package&#160;listing&#160;page&#160;and&#160;look&#160;for&#160;the&#160;Digital&#160;&amp; AI&#160;Package</p>
+<p style="position:absolute;top:831px;left:611px;white-space:nowrap" class="ft453">&#160;and&#160;click&#160;Install&#160;</p>
+</div>
+<!-- Page 46 -->
+<a name="46"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page46-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide046.png" alt="background image"/>
+<p style="position:absolute;top:557px;left:810px;white-space:nowrap" class="ft463">&#160;</p>
+<p style="position:absolute;top:589px;left:108px;white-space:nowrap" class="ft4611">Install&#160;for&#160;All&#160;Users</p>
+<p style="position:absolute;top:589px;left:253px;white-space:nowrap" class="ft463">&#160;</p>
+<p style="position:absolute;top:913px;left:810px;white-space:nowrap" class="ft463">&#160;</p>
+<p style="position:absolute;top:945px;left:108px;white-space:nowrap" class="ft4617">Step 2:&#160;Create Service Channels&#160;</p>
+<p style="position:absolute;top:983px;left:135px;white-space:nowrap" class="ft4614">•</p>
+<p style="position:absolute;top:982px;left:143px;white-space:nowrap" class="ft462">&#160;</p>
+<p style="position:absolute;top:983px;left:162px;white-space:nowrap" class="ft4613">On&#160;the&#160;Setup&#160;Home&#160;page,&#160;search&#160;for&#160;Service&#160;Channels&#160;in&#160;the&#160;Quick&#160;Find&#160;box&#160;and&#160;<br/>select&#160;Service&#160;Channels.&#160;The&#160;Service&#160;Channels&#160;page&#160;opens</p>
+<p style="position:absolute;top:1008px;left:618px;white-space:nowrap" class="ft463">,&#160;and then&#160;click&#160;New&#160;</p>
+</div>
+<!-- Page 47 -->
+<a name="47"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page47-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide047.png" alt="background image"/>
+<p style="position:absolute;top:360px;left:599px;white-space:nowrap" class="ft473">&#160;</p>
+<p style="position:absolute;top:394px;left:135px;white-space:nowrap" class="ft4714">•</p>
+<p style="position:absolute;top:393px;left:143px;white-space:nowrap" class="ft472">&#160;</p>
+<p style="position:absolute;top:393px;left:162px;white-space:nowrap" class="ft473">Enter&#160;the&#160;Service&#160;Channel&#160;Name&#160;as&#160;Genesys&#160;Cloud Messaging.&#160;</p>
+<p style="position:absolute;top:420px;left:135px;white-space:nowrap" class="ft4714">•</p>
+<p style="position:absolute;top:420px;left:143px;white-space:nowrap" class="ft472">&#160;</p>
+<p style="position:absolute;top:420px;left:162px;white-space:nowrap" class="ft4711">Select Experience&#160;as&#160;the&#160;Salesforce&#160;Object.</p>
+<p style="position:absolute;top:420px;left:499px;white-space:nowrap" class="ft473">&#160;</p>
+<p style="position:absolute;top:445px;left:189px;white-space:nowrap" class="ft4715">o</p>
+<p style="position:absolute;top:445px;left:200px;white-space:nowrap" class="ft472">&#160;</p>
+<p style="position:absolute;top:446px;left:216px;white-space:nowrap" class="ft4712">Repeat&#160;this&#160;for&#160;Genesys&#160;Cloud Email&#160;where&#160;the&#160;object&#160;will&#160;be&#160;Genesys&#160;Cloud&#160;<br/>Email&#160;Experience&#160;</p>
+<p style="position:absolute;top:498px;left:135px;white-space:nowrap" class="ft4714">•</p>
+<p style="position:absolute;top:497px;left:143px;white-space:nowrap" class="ft472">&#160;</p>
+<p style="position:absolute;top:498px;left:162px;white-space:nowrap" class="ft4711">To&#160;automatically&#160;minimize&#160;the&#160;Omni</p>
+<p style="position:absolute;top:498px;left:438px;white-space:nowrap" class="ft473">-Channel&#160;widget&#160;when the&#160;agent&#160;accepts&#160;work,&#160;</p>
+<p style="position:absolute;top:523px;left:162px;white-space:nowrap" class="ft4711">enable&#160;the&#160;Minimize&#160;the&#160;Omni</p>
+<p style="position:absolute;top:523px;left:392px;white-space:nowrap" class="ft473">-Channel&#160;widget&#160;when work&#160;is&#160;accepted&#160;check&#160;box.&#160;</p>
+<p style="position:absolute;top:550px;left:135px;white-space:nowrap" class="ft4714">•</p>
+<p style="position:absolute;top:549px;left:143px;white-space:nowrap" class="ft472">&#160;</p>
+<p style="position:absolute;top:550px;left:162px;white-space:nowrap" class="ft4713">(Optional) To&#160;allow&#160;the&#160;agent to&#160;answer&#160;chat&#160;conversations&#160;automatically,&#160;enable&#160;<br/>the&#160;Automatically&#160;accept work&#160;requests&#160;check&#160;box.&#160;On&#160;enabling,&#160;it&#160;conﬁgures&#160;all&#160;</p>
+<p style="position:absolute;top:601px;left:162px;white-space:nowrap" class="ft4712">agents&#160;using&#160;this&#160;Service&#160;Channel.&#160;For&#160;more&#160;information,&#160;see&#160;Create&#160;presence&#160;user&#160;<br/>and routing&#160;</p>
+<p style="position:absolute;top:626px;left:253px;white-space:nowrap" class="ft4711">conﬁgurations.</p>
+<p style="position:absolute;top:626px;left:370px;white-space:nowrap" class="ft473">&#160;</p>
+<p style="position:absolute;top:653px;left:135px;white-space:nowrap" class="ft4714">•</p>
+<p style="position:absolute;top:652px;left:143px;white-space:nowrap" class="ft472">&#160;</p>
+<p style="position:absolute;top:653px;left:162px;white-space:nowrap" class="ft473">Click&#160;Save.&#160;</p>
+<p style="position:absolute;top:690px;left:108px;white-space:nowrap" class="ft473">&#160;</p>
+</div>
+<!-- Page 48 -->
+<a name="48"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page48-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide048.png" alt="background image"/>
+<p style="position:absolute;top:458px;left:716px;white-space:nowrap" class="ft483">&#160;</p>
+<p style="position:absolute;top:490px;left:108px;white-space:nowrap" class="ft4823">Step&#160;3:&#160;Assign&#160;Field&#160;Level&#160;Security</p>
+<p style="position:absolute;top:490px;left:413px;white-space:nowrap" class="ft4817">&#160;</p>
+<p style="position:absolute;top:527px;left:135px;white-space:nowrap" class="ft4814">•</p>
+<p style="position:absolute;top:526px;left:143px;white-space:nowrap" class="ft482">&#160;</p>
+<p style="position:absolute;top:527px;left:162px;white-space:nowrap" class="ft4811">On&#160;the&#160;Setup&#160;Home&#160;page,&#160;search&#160;for&#160;Proﬁles&#160;in&#160;the&#160;Quick&#160;Find&#160;box&#160;and&#160;click&#160;Proﬁles</p>
+<p style="position:absolute;top:527px;left:804px;white-space:nowrap" class="ft483">&#160;</p>
+<p style="position:absolute;top:554px;left:135px;white-space:nowrap" class="ft4814">•</p>
+<p style="position:absolute;top:553px;left:143px;white-space:nowrap" class="ft482">&#160;</p>
+<p style="position:absolute;top:554px;left:162px;white-space:nowrap" class="ft4811">Click&#160;an&#160;agent&#160;proﬁle&#160;to&#160;open&#160;its&#160;settings</p>
+<p style="position:absolute;top:554px;left:475px;white-space:nowrap" class="ft483">&#160;</p>
+<p style="position:absolute;top:591px;left:108px;white-space:nowrap" class="ft4811">Note:&#160;Do&#160;not click&#160;the&#160;Edit link.</p>
+<p style="position:absolute;top:591px;left:346px;white-space:nowrap" class="ft483">&#160;</p>
+<p style="position:absolute;top:630px;left:135px;white-space:nowrap" class="ft4814">•</p>
+<p style="position:absolute;top:629px;left:143px;white-space:nowrap" class="ft482">&#160;</p>
+<p style="position:absolute;top:630px;left:162px;white-space:nowrap" class="ft4812">Scroll&#160;down&#160;to&#160;the&#160;Field-Level&#160;Security&#160;and&#160;Custom&#160;Field-Level&#160;Security&#160;and&#160;look&#160;for&#160;<br/>the Experience object&#160;and&#160;then&#160;click View&#160;</p>
+<p style="position:absolute;top:692px;left:108px;white-space:nowrap" class="ft483">&#160;</p>
+<p style="position:absolute;top:822px;left:810px;white-space:nowrap" class="ft483">&#160;</p>
+<p style="position:absolute;top:855px;left:108px;white-space:nowrap" class="ft4813">Note:&#160;If&#160;the&#160;UI&#160;looks&#160;different from what’s&#160;in&#160;the&#160;guide&#160;below,&#160;you&#160;can&#160;ﬁnd&#160;the&#160;Field&#160;Level&#160;<br/>Settings&#160;by&#160;going&#160;to&#160;Setup&#160;&gt;&#160;Proﬁles&#160;&gt;&#160;Proﬁle&#160;Name&#160;&gt;&#160;Object Setting&#160;&gt;&#160;Experience</p>
+<p style="position:absolute;top:880px;left:730px;white-space:nowrap" class="ft483">.&#160;View the&#160;</p>
+<p style="position:absolute;top:906px;left:108px;white-space:nowrap" class="ft4811">Appendix&#160;for&#160;the&#160;screen&#160;shot of&#160;this&#160;UI</p>
+<p style="position:absolute;top:906px;left:401px;white-space:nowrap" class="ft483">.&#160;</p>
+<p style="position:absolute;top:943px;left:108px;white-space:nowrap" class="ft483">&#160;</p>
+<p style="position:absolute;top:981px;left:108px;white-space:nowrap" class="ft4811">Ensure&#160;the&#160;following&#160;ﬁelds&#160;are&#160;enabled:</p>
+<p style="position:absolute;top:981px;left:411px;white-space:nowrap" class="ft483">&#160;</p>
+</div>
+<!-- Page 49 -->
+<a name="49"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page49-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide049.png" alt="background image"/>
+<p style="position:absolute;top:877px;left:810px;white-space:nowrap" class="ft493">&#160;</p>
+<p style="position:absolute;top:910px;left:108px;white-space:nowrap" class="ft4923">Step&#160;4:&#160;Create&#160;/&#160;Assign&#160;Presence&#160;Status</p>
+<p style="position:absolute;top:910px;left:463px;white-space:nowrap" class="ft4917">&#160;</p>
+<p style="position:absolute;top:945px;left:108px;white-space:nowrap" class="ft493">Note:&#160;</p>
+<p style="position:absolute;top:945px;left:155px;white-space:nowrap" class="ft4911">You&#160;can&#160;create&#160;new&#160;presence&#160;status&#160;for&#160;Digital&#160;&amp; AI,&#160;but it is&#160;recommended&#160;to&#160;use&#160;</p>
+<p style="position:absolute;top:971px;left:108px;white-space:nowrap" class="ft493">what&#160;was&#160;already&#160;created with the&#160;Voice&#160;integration.&#160;&#160;</p>
+<p style="position:absolute;top:1008px;left:108px;white-space:nowrap" class="ft493">Note:&#160;It&#160;is&#160;recommended to&#160;utilize&#160;Enhanced Presence&#160;Sync&#160;when using&#160;both Voice&#160;and&#160;</p>
+<p style="position:absolute;top:1034px;left:108px;white-space:nowrap" class="ft4911">Digital&#160;together</p>
+<p style="position:absolute;top:1034px;left:225px;white-space:nowrap" class="ft493">.&#160;</p>
+</div>
+<!-- Page 50 -->
+<a name="50"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page50-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide050.png" alt="background image"/>
+<p style="position:absolute;top:108px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:107px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:108px;left:162px;white-space:nowrap" class="ft5011">Type&#160;in&#160;Presence&#160;Status&#160;in&#160;the&#160;Quick&#160;Find&#160;Bar&#160;</p>
+<p style="position:absolute;top:108px;left:512px;white-space:nowrap" class="ft503">&#160;</p>
+<p style="position:absolute;top:135px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:134px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:135px;left:162px;white-space:nowrap" class="ft503">Go to each&#160;</p>
+<p style="position:absolute;top:135px;left:250px;white-space:nowrap" class="ft5011">Online</p>
+<p style="position:absolute;top:135px;left:301px;white-space:nowrap" class="ft503">&#160;</p>
+<p style="position:absolute;top:135px;left:305px;white-space:nowrap" class="ft5011">Type&#160;Status&#160;and&#160;make&#160;sure&#160;Genesys&#160;Cloud&#160;Messaging&#160;(or&#160;the&#160;</p>
+<p style="position:absolute;top:160px;left:162px;white-space:nowrap" class="ft503">name&#160;you&#160;provided for&#160;the&#160;service&#160;channel)&#160;is&#160;in the&#160;Selected Channels&#160;column&#160;</p>
+<p style="position:absolute;top:187px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:186px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:187px;left:162px;white-space:nowrap" class="ft503">Click&#160;Save&#160;</p>
+<p style="position:absolute;top:778px;left:593px;white-space:nowrap" class="ft503">&#160;</p>
+<p style="position:absolute;top:810px;left:108px;white-space:nowrap" class="ft5023">Step&#160;5:&#160;Create&#160;Presence&#160;Conﬁguration</p>
+<p style="position:absolute;top:810px;left:453px;white-space:nowrap" class="ft5017">&#160;</p>
+<p style="position:absolute;top:847px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:847px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:847px;left:162px;white-space:nowrap" class="ft5011">Go&#160;to&#160;the&#160;Quick&#160;Find&#160;Bar&#160;and&#160;type&#160;in&#160;Presence&#160;Conﬁgurations&#160;</p>
+<p style="position:absolute;top:847px;left:636px;white-space:nowrap" class="ft503">&#160;</p>
+<p style="position:absolute;top:884px;left:108px;white-space:nowrap" class="ft503">Note:&#160;</p>
+<p style="position:absolute;top:884px;left:155px;white-space:nowrap" class="ft5011">For&#160;Presence&#160;User&#160;conﬁguration,&#160;set&#160;the&#160;capacity&#160;of&#160;your&#160;agents.&#160;For&#160;</p>
+<p style="position:absolute;top:884px;left:683px;white-space:nowrap" class="ft503">example,&#160;if you&#160;</p>
+<p style="position:absolute;top:910px;left:108px;white-space:nowrap" class="ft5011">have&#160;10&#160;agents,&#160;and&#160;each&#160;agent can&#160;handle&#160;ﬁve&#160;chats&#160;at&#160;the&#160;same&#160;time,&#160;then&#160;you&#160;can&#160;set&#160;</p>
+<p style="position:absolute;top:935px;left:108px;white-space:nowrap" class="ft503">the&#160;capacity&#160;at&#160;50.&#160;</p>
+<p style="position:absolute;top:974px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:973px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:974px;left:162px;white-space:nowrap" class="ft503">Click New&#160;</p>
+<p style="position:absolute;top:1001px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:1000px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:1001px;left:162px;white-space:nowrap" class="ft5011">Name&#160;this&#160;Experience&#160;Agents</p>
+<p style="position:absolute;top:1001px;left:388px;white-space:nowrap" class="ft503">&#160;</p>
+<p style="position:absolute;top:1027px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:1027px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:1027px;left:162px;white-space:nowrap" class="ft503">Enter&#160;the&#160;Capacity&#160;of&#160;the&#160;agents.&#160;</p>
+<p style="position:absolute;top:1054px;left:135px;white-space:nowrap" class="ft5014">•</p>
+<p style="position:absolute;top:1053px;left:143px;white-space:nowrap" class="ft502">&#160;</p>
+<p style="position:absolute;top:1054px;left:162px;white-space:nowrap" class="ft5011">Under&#160;the&#160;Audio&#160;Settings&#160;section:</p>
+<p style="position:absolute;top:1054px;left:420px;white-space:nowrap" class="ft503">&#160;</p>
+</div>
+<!-- Page 51 -->
+<a name="51"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page51-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide051.png" alt="background image"/>
+<p style="position:absolute;top:108px;left:135px;white-space:nowrap" class="ft5114">•</p>
+<p style="position:absolute;top:107px;left:143px;white-space:nowrap" class="ft512">&#160;</p>
+<p style="position:absolute;top:108px;left:162px;white-space:nowrap" class="ft513">Select&#160;the&#160;Play&#160;a&#160;</p>
+<p style="position:absolute;top:108px;left:293px;white-space:nowrap" class="ft5111">notiﬁcation&#160;sound&#160;for&#160;work&#160;requests&#160;option.</p>
+<p style="position:absolute;top:108px;left:630px;white-space:nowrap" class="ft513">&#160;</p>
+<p style="position:absolute;top:135px;left:135px;white-space:nowrap" class="ft5114">•</p>
+<p style="position:absolute;top:134px;left:143px;white-space:nowrap" class="ft512">&#160;</p>
+<p style="position:absolute;top:135px;left:162px;white-space:nowrap" class="ft5111">Choose&#160;Default as&#160;the&#160;Notiﬁcation&#160;Sound</p>
+<p style="position:absolute;top:135px;left:483px;white-space:nowrap" class="ft513">&#160;</p>
+<p style="position:absolute;top:161px;left:135px;white-space:nowrap" class="ft5114">•</p>
+<p style="position:absolute;top:161px;left:143px;white-space:nowrap" class="ft512">&#160;</p>
+<p style="position:absolute;top:161px;left:162px;white-space:nowrap" class="ft5111">Select&#160;the&#160;Play&#160;a&#160;notiﬁcation&#160;sound&#160;if&#160;Omni&#160;Channel&#160;loses&#160;connection&#160;option.</p>
+<p style="position:absolute;top:161px;left:759px;white-space:nowrap" class="ft513">&#160;</p>
+<p style="position:absolute;top:188px;left:135px;white-space:nowrap" class="ft5114">•</p>
+<p style="position:absolute;top:187px;left:143px;white-space:nowrap" class="ft512">&#160;</p>
+<p style="position:absolute;top:188px;left:162px;white-space:nowrap" class="ft5111">Assign&#160;Users&#160;to&#160;the&#160;Presence&#160;Conﬁguration&#160;</p>
+<p style="position:absolute;top:188px;left:499px;white-space:nowrap" class="ft513">&#160;</p>
+<p style="position:absolute;top:215px;left:135px;white-space:nowrap" class="ft5114">•</p>
+<p style="position:absolute;top:214px;left:143px;white-space:nowrap" class="ft512">&#160;</p>
+<p style="position:absolute;top:215px;left:162px;white-space:nowrap" class="ft5111">Assign&#160;Proﬁles&#160;(as&#160;necessary)</p>
+<p style="position:absolute;top:215px;left:390px;white-space:nowrap" class="ft513">&#160;</p>
+<p style="position:absolute;top:241px;left:135px;white-space:nowrap" class="ft5114">•</p>
+<p style="position:absolute;top:241px;left:143px;white-space:nowrap" class="ft512">&#160;</p>
+<p style="position:absolute;top:241px;left:162px;white-space:nowrap" class="ft513">Click&#160;Save&#160;</p>
+</div>
+<!-- Page 52 -->
+<a name="52"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page52-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide052.png" alt="background image"/>
+<p style="position:absolute;top:916px;left:810px;white-space:nowrap" class="ft5228"><b>&#160;</b></p>
+<p style="position:absolute;top:949px;left:108px;white-space:nowrap" class="ft5223">Step&#160;6:&#160;Create&#160;a&#160;Routing&#160;Conﬁguration&#160;</p>
+<p style="position:absolute;top:949px;left:457px;white-space:nowrap" class="ft5217">&#160;</p>
+<p style="position:absolute;top:986px;left:135px;white-space:nowrap" class="ft5214">•</p>
+<p style="position:absolute;top:985px;left:143px;white-space:nowrap" class="ft522">&#160;</p>
+<p style="position:absolute;top:986px;left:162px;white-space:nowrap" class="ft5211">Go&#160;to&#160;the&#160;Quick&#160;Find&#160;Box&#160;and&#160;type&#160;in&#160;Routing&#160;Conﬁgurations</p>
+<p style="position:absolute;top:986px;left:620px;white-space:nowrap" class="ft523">,&#160;and&#160;then&#160;click&#160;New&#160;</p>
+<p style="position:absolute;top:1012px;left:135px;white-space:nowrap" class="ft5214">•</p>
+<p style="position:absolute;top:1012px;left:143px;white-space:nowrap" class="ft522">&#160;</p>
+<p style="position:absolute;top:1012px;left:162px;white-space:nowrap" class="ft523">Name&#160;this&#160;Experiences&#160;</p>
+<p style="position:absolute;top:1039px;left:135px;white-space:nowrap" class="ft5214">•</p>
+<p style="position:absolute;top:1038px;left:143px;white-space:nowrap" class="ft522">&#160;</p>
+<p style="position:absolute;top:1039px;left:162px;white-space:nowrap" class="ft523">Enter&#160;1&#160;as&#160;the&#160;Routing&#160;Priority&#160;</p>
+</div>
+<!-- Page 53 -->
+<a name="53"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page53-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide053.png" alt="background image"/>
+<p style="position:absolute;top:108px;left:135px;white-space:nowrap" class="ft5314">•</p>
+<p style="position:absolute;top:107px;left:143px;white-space:nowrap" class="ft532">&#160;</p>
+<p style="position:absolute;top:108px;left:162px;white-space:nowrap" class="ft533">Choose&#160;External&#160;Routing&#160;as&#160;the&#160;Routing&#160;Model&#160;</p>
+<p style="position:absolute;top:135px;left:135px;white-space:nowrap" class="ft5314">•</p>
+<p style="position:absolute;top:134px;left:143px;white-space:nowrap" class="ft532">&#160;</p>
+<p style="position:absolute;top:135px;left:162px;white-space:nowrap" class="ft5311">Choose&#160;Inherited&#160;as&#160;Capacity&#160;Type</p>
+<p style="position:absolute;top:135px;left:430px;white-space:nowrap" class="ft533">&#160;</p>
+<p style="position:absolute;top:161px;left:135px;white-space:nowrap" class="ft5314">•</p>
+<p style="position:absolute;top:161px;left:143px;white-space:nowrap" class="ft532">&#160;</p>
+<p style="position:absolute;top:161px;left:162px;white-space:nowrap" class="ft533">Under&#160;the&#160;</p>
+<p style="position:absolute;top:161px;left:242px;white-space:nowrap" class="ft5311">Work&#160;Item Size</p>
+<p style="position:absolute;top:161px;left:357px;white-space:nowrap" class="ft533">&#160;section,&#160;enter&#160;5.00&#160;as&#160;the&#160;Unit&#160;of&#160;Capacity&#160;</p>
+<p style="position:absolute;top:199px;left:135px;white-space:nowrap" class="ft533">&#160;</p>
+<p style="position:absolute;top:236px;left:108px;white-space:nowrap" class="ft533">&#160;</p>
+</div>
+<!-- Page 54 -->
+<a name="54"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page54-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide054.png" alt="background image"/>
+<p style="position:absolute;top:916px;left:810px;white-space:nowrap" class="ft543">&#160;</p>
+<p style="position:absolute;top:949px;left:108px;white-space:nowrap" class="ft5417">Step 7:&#160;Create a&#160;backup Queue for&#160;Flows&#160;</p>
+<p style="position:absolute;top:986px;left:135px;white-space:nowrap" class="ft5414">•</p>
+<p style="position:absolute;top:985px;left:143px;white-space:nowrap" class="ft542">&#160;</p>
+<p style="position:absolute;top:986px;left:162px;white-space:nowrap" class="ft5411">On&#160;the&#160;Setup&#160;Home&#160;page,&#160;search&#160;for&#160;Queues&#160;in&#160;the&#160;Quick&#160;Find&#160;box&#160;and&#160;select&#160;</p>
+<p style="position:absolute;top:1011px;left:162px;white-space:nowrap" class="ft543">Queues&#160;</p>
+<p style="position:absolute;top:1038px;left:135px;white-space:nowrap" class="ft5414">•</p>
+<p style="position:absolute;top:1037px;left:143px;white-space:nowrap" class="ft542">&#160;</p>
+<p style="position:absolute;top:1038px;left:162px;white-space:nowrap" class="ft5411">To&#160;create&#160;a&#160;backup&#160;queue&#160;for&#160;the&#160;Experience&#160;object,&#160;click&#160;New</p>
+<p style="position:absolute;top:1038px;left:640px;white-space:nowrap" class="ft543">&#160;</p>
+</div>
+<!-- Page 55 -->
+<a name="55"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page55-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide055.png" alt="background image"/>
+<p style="position:absolute;top:108px;left:135px;white-space:nowrap" class="ft5514">•</p>
+<p style="position:absolute;top:107px;left:143px;white-space:nowrap" class="ft552">&#160;</p>
+<p style="position:absolute;top:108px;left:162px;white-space:nowrap" class="ft553">Enter&#160;a label&#160;and&#160;queue&#160;name&#160;</p>
+<p style="position:absolute;top:135px;left:135px;white-space:nowrap" class="ft5514">•</p>
+<p style="position:absolute;top:134px;left:143px;white-space:nowrap" class="ft552">&#160;</p>
+<p style="position:absolute;top:135px;left:162px;white-space:nowrap" class="ft5511">Enter&#160;the&#160;email&#160;address&#160;of&#160;the&#160;user&#160;who&#160;must be&#160;notiﬁed&#160;when&#160;new&#160;records&#160;are&#160;</p>
+<p style="position:absolute;top:160px;left:162px;white-space:nowrap" class="ft553">added&#160;to&#160;the&#160;queue&#160;(optional)&#160;</p>
+<p style="position:absolute;top:187px;left:135px;white-space:nowrap" class="ft5514">•</p>
+<p style="position:absolute;top:186px;left:143px;white-space:nowrap" class="ft552">&#160;</p>
+<p style="position:absolute;top:187px;left:162px;white-space:nowrap" class="ft5511">Select the&#160;routing&#160;conﬁguration&#160;created&#160;previously.</p>
+<p style="position:absolute;top:187px;left:554px;white-space:nowrap" class="ft553">&#160;</p>
+<p style="position:absolute;top:214px;left:135px;white-space:nowrap" class="ft5514">•</p>
+<p style="position:absolute;top:213px;left:143px;white-space:nowrap" class="ft552">&#160;</p>
+<p style="position:absolute;top:213px;left:162px;white-space:nowrap" class="ft5513">From the&#160;list&#160;of&#160;Available&#160;Objects,&#160;select Experience&#160;and&#160;move&#160;it to&#160;the&#160;Selected&#160;<br/>Objects&#160;list</p>
+<p style="position:absolute;top:239px;left:250px;white-space:nowrap" class="ft553">&#160;</p>
+<p style="position:absolute;top:266px;left:135px;white-space:nowrap" class="ft5514">•</p>
+<p style="position:absolute;top:265px;left:143px;white-space:nowrap" class="ft552">&#160;</p>
+<p style="position:absolute;top:266px;left:162px;white-space:nowrap" class="ft5511">To&#160;add&#160;queue&#160;members,&#160;select the&#160;users&#160;from&#160;Available&#160;Members&#160;and&#160;move&#160;them to&#160;</p>
+<p style="position:absolute;top:291px;left:162px;white-space:nowrap" class="ft553">Selected&#160;Members&#160;</p>
+<p style="position:absolute;top:318px;left:135px;white-space:nowrap" class="ft5514">•</p>
+<p style="position:absolute;top:317px;left:143px;white-space:nowrap" class="ft552">&#160;</p>
+<p style="position:absolute;top:318px;left:162px;white-space:nowrap" class="ft553">Click&#160;Save&#160;</p>
+<p style="position:absolute;top:343px;left:189px;white-space:nowrap" class="ft5515">o</p>
+<p style="position:absolute;top:342px;left:200px;white-space:nowrap" class="ft552">&#160;</p>
+<p style="position:absolute;top:343px;left:216px;white-space:nowrap" class="ft553">Repeat&#160;these&#160;steps&#160;for&#160;Email&#160;Experiences&#160;</p>
+<p style="position:absolute;top:989px;left:810px;white-space:nowrap" class="ft553">&#160;</p>
+<p style="position:absolute;top:1022px;left:108px;white-space:nowrap" class="ft553">&#160;</p>
+</div>
+<!-- Page 56 -->
+<a name="56"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page56-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide056.png" alt="background image"/>
+<p style="position:absolute;top:107px;left:108px;white-space:nowrap" class="ft5617">Step 8:&#160;Create&#160;Flows&#160;to&#160;Route&#160;Experience to&#160;Queue&#160;</p>
+<p style="position:absolute;top:144px;left:135px;white-space:nowrap" class="ft5614">•</p>
+<p style="position:absolute;top:143px;left:143px;white-space:nowrap" class="ft562">&#160;</p>
+<p style="position:absolute;top:144px;left:162px;white-space:nowrap" class="ft5611">Quick&#160;Find&#160;Bar&#160;to&#160;Flows</p>
+<p style="position:absolute;top:144px;left:343px;white-space:nowrap" class="ft563">&#160;</p>
+<p style="position:absolute;top:170px;left:135px;white-space:nowrap" class="ft5614">•</p>
+<p style="position:absolute;top:170px;left:143px;white-space:nowrap" class="ft562">&#160;</p>
+<p style="position:absolute;top:170px;left:162px;white-space:nowrap" class="ft563">Click&#160;New&#160;Flow&#160;</p>
+<p style="position:absolute;top:197px;left:135px;white-space:nowrap" class="ft5614">•</p>
+<p style="position:absolute;top:196px;left:143px;white-space:nowrap" class="ft562">&#160;</p>
+<p style="position:absolute;top:197px;left:162px;white-space:nowrap" class="ft563">Select&#160;Start from Scratch&#160;and&#160;click&#160;Next&#160;</p>
+<p style="position:absolute;top:415px;left:810px;white-space:nowrap" class="ft563">&#160;</p>
+<p style="position:absolute;top:448px;left:108px;white-space:nowrap" class="ft5611">Scroll&#160;and&#160;look&#160;for&#160;Omni</p>
+<p style="position:absolute;top:448px;left:294px;white-space:nowrap" class="ft563">-Channel&#160;Flow&#160;</p>
+<p style="position:absolute;top:666px;left:810px;white-space:nowrap" class="ft563">&#160;</p>
+<p style="position:absolute;top:699px;left:108px;white-space:nowrap" class="ft5611">Click&#160;on&#160;Top&#160;Left Corner&#160;box&#160;to&#160;create&#160;a&#160;new&#160;variable</p>
+<p style="position:absolute;top:699px;left:511px;white-space:nowrap" class="ft563">&#160;</p>
+<p style="position:absolute;top:917px;left:810px;white-space:nowrap" class="ft563">&#160;</p>
+<p style="position:absolute;top:951px;left:135px;white-space:nowrap" class="ft5614">•</p>
+<p style="position:absolute;top:950px;left:143px;white-space:nowrap" class="ft562">&#160;</p>
+<p style="position:absolute;top:951px;left:162px;white-space:nowrap" class="ft563">Create&#160;a new resource&#160;with a variable&#160;type&#160;called&#160;</p>
+<p style="position:absolute;top:951px;left:543px;white-space:nowrap" class="ft5616"><i>input_record</i></p>
+<p style="position:absolute;top:951px;left:642px;white-space:nowrap" class="ft563">,&#160;and the&#160;data&#160;type&#160;is&#160;</p>
+<p style="position:absolute;top:976px;left:162px;white-space:nowrap" class="ft5611">Record,&#160;and&#160;Object&#160;is&#160;</p>
+<p style="position:absolute;top:976px;left:332px;white-space:nowrap" class="ft563">Experience.&#160;Make&#160;this&#160;available&#160;for&#160;input&#160;and output&#160;</p>
+</div>
+<!-- Page 57 -->
+<a name="57"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page57-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide057.png" alt="background image"/>
+<p style="position:absolute;top:498px;left:810px;white-space:nowrap" class="ft573">&#160;</p>
+<p style="position:absolute;top:532px;left:135px;white-space:nowrap" class="ft5714">•</p>
+<p style="position:absolute;top:531px;left:143px;white-space:nowrap" class="ft572">&#160;</p>
+<p style="position:absolute;top:532px;left:162px;white-space:nowrap" class="ft573">Create a&#160;new&#160;resource&#160;with a variable&#160;type&#160;called recordId</p>
+<p style="position:absolute;top:532px;left:608px;white-space:nowrap" class="ft5711">,&#160;and&#160;the&#160;data&#160;type&#160;is&#160;Text.&#160;</p>
+<p style="position:absolute;top:557px;left:162px;white-space:nowrap" class="ft573">Make&#160;this&#160;available&#160;for&#160;input&#160;</p>
+<p style="position:absolute;top:987px;left:810px;white-space:nowrap" class="ft573">&#160;</p>
+<p style="position:absolute;top:1021px;left:135px;white-space:nowrap" class="ft5714">•</p>
+<p style="position:absolute;top:1020px;left:143px;white-space:nowrap" class="ft572">&#160;</p>
+<p style="position:absolute;top:1021px;left:162px;white-space:nowrap" class="ft5711">Add&#160;an&#160;element in&#160;the&#160;ﬂow&#160;called&#160;Route&#160;Work&#160;</p>
+<p style="position:absolute;top:1021px;left:516px;white-space:nowrap" class="ft573">&#160;</p>
+</div>
+<!-- Page 58 -->
+<a name="58"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft5834{font-size:16px;font-family:GBXQGL+SymbolMT;color:#22395d;}
+	.ft5835{font-size:16px;font-family:JANNWF+ArialMT;color:#22395d;}
+	.ft5836{font-size:16px;font-family:NWHGAX+Roboto;color:#22395d;}
+-->
+</style>
+<div id="page58-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide058.png" alt="background image"/>
+<p style="position:absolute;top:525px;left:610px;white-space:nowrap" class="ft583">&#160;</p>
+<p style="position:absolute;top:559px;left:135px;white-space:nowrap" class="ft5814">•</p>
+<p style="position:absolute;top:559px;left:143px;white-space:nowrap" class="ft582">&#160;</p>
+<p style="position:absolute;top:559px;left:162px;white-space:nowrap" class="ft583">Provide&#160;</p>
+<p style="position:absolute;top:559px;left:223px;white-space:nowrap" class="ft5811">a&#160;label,&#160;and&#160;API&#160;name</p>
+<p style="position:absolute;top:559px;left:391px;white-space:nowrap" class="ft583">&#160;</p>
+<p style="position:absolute;top:586px;left:135px;white-space:nowrap" class="ft5814">•</p>
+<p style="position:absolute;top:585px;left:143px;white-space:nowrap" class="ft582">&#160;</p>
+<p style="position:absolute;top:586px;left:162px;white-space:nowrap" class="ft5811">Under&#160;Set Input Values&#160;&gt;&#160;RecordID&#160;Variable,&#160;select the&#160;recordId&#160;</p>
+<p style="position:absolute;top:586px;left:653px;white-space:nowrap" class="ft583">&#160;</p>
+<p style="position:absolute;top:612px;left:135px;white-space:nowrap" class="ft5814">•</p>
+<p style="position:absolute;top:612px;left:143px;white-space:nowrap" class="ft582">&#160;</p>
+<p style="position:absolute;top:612px;left:162px;white-space:nowrap" class="ft583">Select&#160;Genesys&#160;Cloud Messaging&#160;for&#160;Service&#160;Channel.&#160;</p>
+<p style="position:absolute;top:639px;left:135px;white-space:nowrap" class="ft5814">•</p>
+<p style="position:absolute;top:639px;left:143px;white-space:nowrap" class="ft582">&#160;</p>
+<p style="position:absolute;top:639px;left:162px;white-space:nowrap" class="ft583">Select&#160;Route&#160;to Queue&#160;</p>
+<p style="position:absolute;top:666px;left:135px;white-space:nowrap" class="ft5814">•</p>
+<p style="position:absolute;top:665px;left:143px;white-space:nowrap" class="ft582">&#160;</p>
+<p style="position:absolute;top:666px;left:162px;white-space:nowrap" class="ft5812">Under&#160;Queue,&#160;choose Select&#160;Queue and&#160;select&#160;the queue that&#160;you&#160;created&#160;for&#160;the&#160;<br/>Experience object.&#160;&#160;</p>
+<p style="position:absolute;top:719px;left:135px;white-space:nowrap" class="ft5834">•</p>
+<p style="position:absolute;top:718px;left:142px;white-space:nowrap" class="ft5835">&#160;</p>
+<p style="position:absolute;top:717px;left:162px;white-space:nowrap" class="ft5811">Save&#160;and&#160;Activate&#160;the&#160;ﬂow,&#160;naming&#160;it&#160;“</p>
+<p style="position:absolute;top:718px;left:455px;white-space:nowrap" class="ft5836">Route&#160;Messaging Experience&#160;to&#160;Queue”&#160;&#160;</p>
+<p style="position:absolute;top:742px;left:189px;white-space:nowrap" class="ft5815">o</p>
+<p style="position:absolute;top:741px;left:200px;white-space:nowrap" class="ft582">&#160;</p>
+<p style="position:absolute;top:742px;left:216px;white-space:nowrap" class="ft5812">Repeat&#160;these&#160;steps&#160;for&#160;email&#160;experiences,&#160;simply&#160;changing&#160;the&#160;resource&#160;<br/>object&#160;and&#160;service&#160;channel&#160;</p>
+</div>
+<!-- Page 59 -->
+<a name="59"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page59-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide059.png" alt="background image"/>
+<p style="position:absolute;top:485px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:484px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:485px;left:837px;white-space:nowrap" class="ft593">&#160;</p>
+<p style="position:absolute;top:517px;left:108px;white-space:nowrap" class="ft5917">Step&#160;9:&#160;Create&#160;</p>
+<p style="position:absolute;top:517px;left:241px;white-space:nowrap" class="ft5923">Record&#160;Triggered&#160;Flow&#160;for&#160;Popping&#160;a&#160;Record</p>
+<p style="position:absolute;top:517px;left:630px;white-space:nowrap" class="ft5917">&#160;</p>
+<p style="position:absolute;top:554px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:554px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:554px;left:162px;white-space:nowrap" class="ft593">In the&#160;same&#160;Flow&#160;menu,&#160;click&#160;New Flow&#160;</p>
+<p style="position:absolute;top:581px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:580px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:581px;left:162px;white-space:nowrap" class="ft593">Select Start from Scratch&#160;and&#160;click&#160;Next&#160;&#160;</p>
+<p style="position:absolute;top:607px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:607px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:607px;left:162px;white-space:nowrap" class="ft5911">Select Record&#160;Triggered&#160;Flow&#160;and&#160;click&#160;Create</p>
+<p style="position:absolute;top:607px;left:514px;white-space:nowrap" class="ft593">&#160;</p>
+<p style="position:absolute;top:634px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:633px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:634px;left:162px;white-space:nowrap" class="ft5911">Under&#160;Select&#160;Object,&#160;select&#160;Experience&#160;</p>
+<p style="position:absolute;top:634px;left:469px;white-space:nowrap" class="ft593">&#160;</p>
+<p style="position:absolute;top:661px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:660px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:661px;left:162px;white-space:nowrap" class="ft5911">Conﬁgure&#160;Trigger&#160;set as&#160;Trigger&#160;the&#160;Flow&#160;when&#160;a&#160;record&#160;is&#160;</p>
+<p style="position:absolute;top:661px;left:600px;white-space:nowrap" class="ft5927"><b>created</b></p>
+<p style="position:absolute;top:661px;left:663px;white-space:nowrap" class="ft5928"><b>&#160;</b></p>
+<p style="position:absolute;top:687px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:687px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:687px;left:162px;white-space:nowrap" class="ft5911">Under&#160;Set Entry&#160;Conditions,&#160;select All&#160;Conditions&#160;are&#160;Met (and)&#160;</p>
+<p style="position:absolute;top:687px;left:650px;white-space:nowrap" class="ft593">&#160;</p>
+<p style="position:absolute;top:714px;left:135px;white-space:nowrap" class="ft5914">•</p>
+<p style="position:absolute;top:713px;left:143px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:714px;left:162px;white-space:nowrap" class="ft593">Set&#160;the&#160;following&#160;conditions&#160;</p>
+<p style="position:absolute;top:739px;left:189px;white-space:nowrap" class="ft5915">o</p>
+<p style="position:absolute;top:739px;left:200px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:739px;left:216px;white-space:nowrap" class="ft593">Field&#160;–&#160;Interaction Id&#160;</p>
+<p style="position:absolute;top:765px;left:189px;white-space:nowrap" class="ft5915">o</p>
+<p style="position:absolute;top:764px;left:200px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:765px;left:216px;white-space:nowrap" class="ft5911">Operator&#160;</p>
+<p style="position:absolute;top:765px;left:289px;white-space:nowrap" class="ft593">–&#160;Is Null&#160;</p>
+<p style="position:absolute;top:790px;left:189px;white-space:nowrap" class="ft5915">o</p>
+<p style="position:absolute;top:790px;left:200px;white-space:nowrap" class="ft592">&#160;</p>
+<p style="position:absolute;top:790px;left:216px;white-space:nowrap" class="ft593">Value&#160;–&#160;False&#160;</p>
+<p style="position:absolute;top:828px;left:108px;white-space:nowrap" class="ft593">&#160;</p>
+</div>
+<!-- Page 60 -->
+<a name="60"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page60-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide060.png" alt="background image"/>
+<p style="position:absolute;top:569px;left:753px;white-space:nowrap" class="ft603">&#160;</p>
+<p style="position:absolute;top:603px;left:135px;white-space:nowrap" class="ft6014">•</p>
+<p style="position:absolute;top:602px;left:143px;white-space:nowrap" class="ft602">&#160;</p>
+<p style="position:absolute;top:603px;left:162px;white-space:nowrap" class="ft6011">Add&#160;a&#160;subﬂow</p>
+<p style="position:absolute;top:603px;left:271px;white-space:nowrap" class="ft603">&#160;</p>
+<p style="position:absolute;top:603px;left:275px;white-space:nowrap" class="ft6011">element&#160;after&#160;the&#160;start&#160;step&#160;in&#160;the&#160;ﬂow</p>
+<p style="position:absolute;top:603px;left:568px;white-space:nowrap" class="ft603">&#160;</p>
+<p style="position:absolute;top:603px;left:572px;white-space:nowrap" class="ft6011">and&#160;select the&#160;ﬂow&#160;created&#160;in&#160;</p>
+<p style="position:absolute;top:628px;left:162px;white-space:nowrap" class="ft603">the previous&#160;step&#160;</p>
+<p style="position:absolute;top:938px;left:564px;white-space:nowrap" class="ft603">&#160;</p>
+<p style="position:absolute;top:972px;left:135px;white-space:nowrap" class="ft6014">•</p>
+<p style="position:absolute;top:971px;left:143px;white-space:nowrap" class="ft602">&#160;</p>
+<p style="position:absolute;top:972px;left:162px;white-space:nowrap" class="ft6011">Provide&#160;the&#160;proper&#160;label&#160;and&#160;API&#160;name</p>
+<p style="position:absolute;top:972px;left:456px;white-space:nowrap" class="ft603">&#160;</p>
+<p style="position:absolute;top:999px;left:135px;white-space:nowrap" class="ft6014">•</p>
+<p style="position:absolute;top:998px;left:143px;white-space:nowrap" class="ft602">&#160;</p>
+<p style="position:absolute;top:998px;left:162px;white-space:nowrap" class="ft6011">Select the&#160;ﬂow&#160;from&#160;the&#160;previous&#160;step</p>
+<p style="position:absolute;top:998px;left:453px;white-space:nowrap" class="ft603">&#160;</p>
+<p style="position:absolute;top:1025px;left:135px;white-space:nowrap" class="ft6014">•</p>
+<p style="position:absolute;top:1025px;left:143px;white-space:nowrap" class="ft602">&#160;</p>
+<p style="position:absolute;top:1025px;left:162px;white-space:nowrap" class="ft603">Set&#160;Input&#160;Variables&#160;as&#160;included for&#160;both&#160;input_record and&#160;recordId&#160;</p>
+<p style="position:absolute;top:1050px;left:189px;white-space:nowrap" class="ft6015">o</p>
+<p style="position:absolute;top:1050px;left:200px;white-space:nowrap" class="ft602">&#160;</p>
+<p style="position:absolute;top:1050px;left:216px;white-space:nowrap" class="ft603">Values&#160;will be&#160;{!$Record}&#160;and&#160;{!$Record.Id}&#160;</p>
+</div>
+<!-- Page 61 -->
+<a name="61"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}	.ft6137{font-size:18px;font-family:HNKWUJ+Wingdings;color:#000000;}
+-->
+</style>
+<div id="page61-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide061.png" alt="background image"/>
+<p style="position:absolute;top:108px;left:135px;white-space:nowrap" class="ft6114">•</p>
+<p style="position:absolute;top:107px;left:143px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:108px;left:162px;white-space:nowrap" class="ft6111">Save&#160;and&#160;Activate</p>
+<p style="position:absolute;top:108px;left:299px;white-space:nowrap" class="ft613">&#160;</p>
+<p style="position:absolute;top:133px;left:189px;white-space:nowrap" class="ft6115">o</p>
+<p style="position:absolute;top:133px;left:200px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:133px;left:216px;white-space:nowrap" class="ft613">Repeat&#160;steps&#160;for&#160;email&#160;experiences&#160;</p>
+<p style="position:absolute;top:479px;left:810px;white-space:nowrap" class="ft613">&#160;</p>
+<p style="position:absolute;top:511px;left:108px;white-space:nowrap" class="ft6117">Step 10:&#160;Create&#160;a&#160;Record Page&#160;for&#160;the&#160;Experience&#160;</p>
+<p style="position:absolute;top:549px;left:135px;white-space:nowrap" class="ft6114">•</p>
+<p style="position:absolute;top:548px;left:143px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:548px;left:162px;white-space:nowrap" class="ft6111">Go&#160;to&#160;the&#160;quick&#160;ﬁnd&#160;bar&#160;and&#160;type&#160;in&#160;and&#160;select&#160;Lightning&#160;App&#160;Builder,&#160;click&#160;New</p>
+<p style="position:absolute;top:548px;left:765px;white-space:nowrap" class="ft613">&#160;</p>
+<p style="position:absolute;top:575px;left:135px;white-space:nowrap" class="ft6114">•</p>
+<p style="position:absolute;top:575px;left:143px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:575px;left:162px;white-space:nowrap" class="ft613">Select&#160;Record&#160;Page and&#160;click Next&#160;</p>
+<p style="position:absolute;top:602px;left:135px;white-space:nowrap" class="ft6114">•</p>
+<p style="position:absolute;top:601px;left:143px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:602px;left:162px;white-space:nowrap" class="ft6111">Add&#160;a&#160;label&#160;and&#160;choose&#160;Experience&#160;as&#160;the&#160;object</p>
+<p style="position:absolute;top:602px;left:536px;white-space:nowrap" class="ft613">&#160;</p>
+<p style="position:absolute;top:628px;left:135px;white-space:nowrap" class="ft6114">•</p>
+<p style="position:absolute;top:628px;left:143px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:628px;left:162px;white-space:nowrap" class="ft6111">Select the&#160;desired&#160;Page&#160;Template</p>
+<p style="position:absolute;top:628px;left:418px;white-space:nowrap" class="ft613">&#160;</p>
+<p style="position:absolute;top:655px;left:135px;white-space:nowrap" class="ft6114">•</p>
+<p style="position:absolute;top:654px;left:143px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:655px;left:162px;white-space:nowrap" class="ft6111">The&#160;page&#160;can&#160;be&#160;designed&#160;and&#160;conﬁgured&#160;in&#160;multiple&#160;ways,&#160;but at a&#160;minimum will&#160;</p>
+<p style="position:absolute;top:680px;left:162px;white-space:nowrap" class="ft613">require&#160;these&#160;Genesys&#160;components&#160;</p>
+<p style="position:absolute;top:706px;left:189px;white-space:nowrap" class="ft6115">o</p>
+<p style="position:absolute;top:705px;left:200px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:706px;left:216px;white-space:nowrap" class="ft613">Genesys&#160;Cloud&#160;Chat&#160;</p>
+<p style="position:absolute;top:731px;left:189px;white-space:nowrap" class="ft6115">o</p>
+<p style="position:absolute;top:731px;left:200px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:731px;left:216px;white-space:nowrap" class="ft613">Genesys&#160;Cloud&#160;Chat&#160;Controls&#160;</p>
+<p style="position:absolute;top:757px;left:189px;white-space:nowrap" class="ft6115">o</p>
+<p style="position:absolute;top:756px;left:200px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:757px;left:216px;white-space:nowrap" class="ft613">Genesys&#160;Cloud&#160;Responses&#160;</p>
+<p style="position:absolute;top:783px;left:135px;white-space:nowrap" class="ft6114">•</p>
+<p style="position:absolute;top:783px;left:143px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:783px;left:162px;white-space:nowrap" class="ft6111">Save,&#160;and&#160;Activate&#160;it to&#160;the&#160;necessary&#160;level&#160;</p>
+<p style="position:absolute;top:783px;left:492px;white-space:nowrap" class="ft613">&#160;</p>
+<p style="position:absolute;top:809px;left:189px;white-space:nowrap" class="ft6115">o</p>
+<p style="position:absolute;top:808px;left:200px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:809px;left:216px;white-space:nowrap" class="ft6111">Repeat these&#160;steps&#160;for&#160;emails&#160;noting&#160;the&#160;following&#160;email&#160;speciﬁc&#160;</p>
+<p style="position:absolute;top:834px;left:216px;white-space:nowrap" class="ft613">components&#160;</p>
+<p style="position:absolute;top:862px;left:243px;white-space:nowrap" class="ft6137"></p>
+<p style="position:absolute;top:859px;left:251px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:860px;left:270px;white-space:nowrap" class="ft613">Genesys&#160;Cloud&#160;Email&#160;</p>
+<p style="position:absolute;top:887px;left:243px;white-space:nowrap" class="ft6137"></p>
+<p style="position:absolute;top:885px;left:251px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:885px;left:270px;white-space:nowrap" class="ft613">Genesys&#160;Cloud&#160;Email&#160;Controls&#160;</p>
+<p style="position:absolute;top:913px;left:243px;white-space:nowrap" class="ft6137"></p>
+<p style="position:absolute;top:910px;left:251px;white-space:nowrap" class="ft612">&#160;</p>
+<p style="position:absolute;top:911px;left:270px;white-space:nowrap" class="ft613">Genesys&#160;Cloud&#160;Responses&#160;</p>
+<p style="position:absolute;top:948px;left:108px;white-space:nowrap" class="ft6111">Note:&#160;The&#160;ﬁrst time&#160;a&#160;record&#160;page&#160;is&#160;created,&#160;it&#160;will&#160;show&#160;up&#160;as&#160;blank&#160;like&#160;below</p>
+<p style="position:absolute;top:948px;left:711px;white-space:nowrap" class="ft613">&#160;</p>
+</div>
+<!-- Page 62 -->
+<a name="62"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page62-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide062.png" alt="background image"/>
+<p style="position:absolute;top:255px;left:810px;white-space:nowrap" class="ft623">&#160;</p>
+<p style="position:absolute;top:287px;left:108px;white-space:nowrap" class="ft6223">Step&#160;12:&#160;Add&#160;the&#160;Digital&#160;and&#160;AI&#160;utility</p>
+<p style="position:absolute;top:287px;left:433px;white-space:nowrap" class="ft6217">&#160;</p>
+<p style="position:absolute;top:323px;left:135px;white-space:nowrap" class="ft623">1.</p>
+<p style="position:absolute;top:322px;left:150px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:323px;left:162px;white-space:nowrap" class="ft623">&#160;</p>
+<p style="position:absolute;top:323px;left:166px;white-space:nowrap" class="ft6211">Within&#160;Genesys&#160;Cloud&#160;Click&#160;</p>
+<p style="position:absolute;top:323px;left:384px;white-space:nowrap" class="ft6227"><b>Admin</b></p>
+<p style="position:absolute;top:323px;left:437px;white-space:nowrap" class="ft623">.&#160;</p>
+<p style="position:absolute;top:360px;left:135px;white-space:nowrap" class="ft623">2.</p>
+<p style="position:absolute;top:360px;left:150px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:360px;left:162px;white-space:nowrap" class="ft623">Under&#160;</p>
+<p style="position:absolute;top:360px;left:213px;white-space:nowrap" class="ft6227"><b>Integrations</b></p>
+<p style="position:absolute;top:360px;left:312px;white-space:nowrap" class="ft623">,&#160;click&#160;</p>
+<p style="position:absolute;top:360px;left:361px;white-space:nowrap" class="ft6227"><b>OAuth</b></p>
+<p style="position:absolute;top:360px;left:412px;white-space:nowrap" class="ft623">.&#160;</p>
+<p style="position:absolute;top:398px;left:135px;white-space:nowrap" class="ft623">3.</p>
+<p style="position:absolute;top:397px;left:150px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:398px;left:162px;white-space:nowrap" class="ft623">Click&#160;</p>
+<p style="position:absolute;top:398px;left:205px;white-space:nowrap" class="ft6227"><b>Add&#160;client</b></p>
+<p style="position:absolute;top:398px;left:288px;white-space:nowrap" class="ft6211">.&#160;The&#160;Client&#160;Details&#160;tab&#160;appears.</p>
+<p style="position:absolute;top:398px;left:535px;white-space:nowrap" class="ft623">&#160;</p>
+<p style="position:absolute;top:435px;left:135px;white-space:nowrap" class="ft623">4.</p>
+<p style="position:absolute;top:435px;left:150px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:435px;left:162px;white-space:nowrap" class="ft623">Set&#160;</p>
+<p style="position:absolute;top:435px;left:191px;white-space:nowrap" class="ft6227"><b>App&#160;Name</b></p>
+<p style="position:absolute;top:435px;left:276px;white-space:nowrap" class="ft623">&#160;to&#160;a descriptive&#160;name&#160;of&#160;the&#160;app.&#160;</p>
+<p style="position:absolute;top:473px;left:135px;white-space:nowrap" class="ft623">5.</p>
+<p style="position:absolute;top:472px;left:150px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:473px;left:162px;white-space:nowrap" class="ft623">Select&#160;</p>
+<p style="position:absolute;top:473px;left:215px;white-space:nowrap" class="ft6227"><b>Token&#160;Implicit&#160;Grant</b></p>
+<p style="position:absolute;top:473px;left:379px;white-space:nowrap" class="ft623">&#160;</p>
+<p style="position:absolute;top:473px;left:383px;white-space:nowrap" class="ft6211">as&#160;the&#160;Grant&#160;Types.&#160;Grant&#160;Types&#160;set&#160;the&#160;way&#160;that an&#160;</p>
+<p style="position:absolute;top:498px;left:162px;white-space:nowrap" class="ft623">application obtains&#160;an&#160;access&#160;token.&#160;</p>
+<p style="position:absolute;top:536px;left:135px;white-space:nowrap" class="ft623">6.</p>
+<p style="position:absolute;top:535px;left:150px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:536px;left:162px;white-space:nowrap" class="ft6213">In&#160;the&#160;Authorised&#160;redirect URIs&#160;box,&#160;enter&#160;your&#160;Salesforce&#160;Service&#160;cloud&#160;URI&#160;for&#160;the&#160;<br/>OAuth&#160;conﬁguration.&#160;Your&#160;Salesforce&#160;URI&#160;format is:&#160;</p>
+<p style="position:absolute;top:586px;left:162px;white-space:nowrap" class="ft6222"><a href="https://xxxx.lightning.force.com/lightning/page/home">https://xxxx.lightning.force.com/lightning/page/home</a></p>
+<p style="position:absolute;top:586px;left:572px;white-space:nowrap" class="ft623"><a href="https://xxxx.lightning.force.com/lightning/page/home">,</a>&#160;where&#160;xxxx&#160;is&#160;the&#160;name&#160;of&#160;</p>
+<p style="position:absolute;top:612px;left:162px;white-space:nowrap" class="ft623">your&#160;Salesforce&#160;org.&#160;</p>
+<p style="position:absolute;top:649px;left:108px;white-space:nowrap" class="ft6228"><b>Note</b></p>
+<p style="position:absolute;top:649px;left:148px;white-space:nowrap" class="ft623">:&#160;If the<a href="https://help.mypurecloud.com/?p=339432">&#160;</a></p>
+<p style="position:absolute;top:649px;left:199px;white-space:nowrap" class="ft6222"><a href="https://help.mypurecloud.com/?p=339432">Use&#160;Pop-</a></p>
+<p style="position:absolute;top:649px;left:269px;white-space:nowrap" class="ft6226"><a href="https://help.mypurecloud.com/?p=339432">up&#160;Authentication</a></p>
+<p style="position:absolute;top:649px;left:408px;white-space:nowrap" class="ft623"><a href="https://help.mypurecloud.com/?p=339432">&#160;</a></p>
+<p style="position:absolute;top:649px;left:411px;white-space:nowrap" class="ft6211">is&#160;set to&#160;Yes&#160;in&#160;the&#160;CX&#160;Cloud,&#160;Digital&#160;and&#160;AI&#160;utility,&#160;</p>
+<p style="position:absolute;top:675px;left:108px;white-space:nowrap" class="ft623">then the&#160;redirect&#160;URL&#160;uses&#160;the&#160;static&#160;resources&#160;in&#160;</p>
+<p style="position:absolute;top:700px;left:108px;white-space:nowrap" class="ft6211">/resource/genesysps__genesysAuthCallback.&#160;The&#160;URL&#160;format&#160;is:&#160;&#160;</p>
+<p style="position:absolute;top:726px;left:108px;white-space:nowrap" class="ft6226"><a href="https://xxxx.lightning.force.com/resource/genesysps__genesysAuthCallback">https://xxxx.lightning.force.com/resource/genesysps__genesysAuthCallback</a></p>
+<p style="position:absolute;top:726px;left:698px;white-space:nowrap" class="ft623"><a href="https://xxxx.lightning.force.com/resource/genesysps__genesysAuthCallback">.</a>&#160;</p>
+<p style="position:absolute;top:763px;left:135px;white-space:nowrap" class="ft623">7.</p>
+<p style="position:absolute;top:763px;left:150px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:763px;left:162px;white-space:nowrap" class="ft623">Click the&#160;</p>
+<p style="position:absolute;top:763px;left:234px;white-space:nowrap" class="ft6227"><b>Scope</b></p>
+<p style="position:absolute;top:763px;left:286px;white-space:nowrap" class="ft623">&#160;box&#160;and then add&#160;the&#160;following&#160;list&#160;of scopes&#160;to&#160;your&#160;app:&#160;</p>
+<p style="position:absolute;top:801px;left:189px;white-space:nowrap" class="ft623">a.</p>
+<p style="position:absolute;top:800px;left:204px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:801px;left:216px;white-space:nowrap" class="ft623">authorization:readonly&#160;</p>
+<p style="position:absolute;top:838px;left:189px;white-space:nowrap" class="ft623">b.</p>
+<p style="position:absolute;top:838px;left:204px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:838px;left:216px;white-space:nowrap" class="ft623">conversations&#160;</p>
+<p style="position:absolute;top:876px;left:189px;white-space:nowrap" class="ft623">c.</p>
+<p style="position:absolute;top:875px;left:204px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:876px;left:216px;white-space:nowrap" class="ft623">messaging:readonly&#160;</p>
+<p style="position:absolute;top:913px;left:189px;white-space:nowrap" class="ft623">d.</p>
+<p style="position:absolute;top:912px;left:204px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:913px;left:216px;white-space:nowrap" class="ft6211">notiﬁcations</p>
+<p style="position:absolute;top:913px;left:313px;white-space:nowrap" class="ft623">&#160;</p>
+<p style="position:absolute;top:951px;left:189px;white-space:nowrap" class="ft623">e.</p>
+<p style="position:absolute;top:950px;left:204px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:951px;left:216px;white-space:nowrap" class="ft623">presence&#160;</p>
+<p style="position:absolute;top:988px;left:189px;white-space:nowrap" class="ft623">f.</p>
+<p style="position:absolute;top:987px;left:200px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:988px;left:216px;white-space:nowrap" class="ft623">response-management:readonly&#160;</p>
+<p style="position:absolute;top:1025px;left:189px;white-space:nowrap" class="ft623">g.</p>
+<p style="position:absolute;top:1025px;left:203px;white-space:nowrap" class="ft622">&#160;</p>
+<p style="position:absolute;top:1025px;left:216px;white-space:nowrap" class="ft623">routing:readonly&#160;</p>
+</div>
+<!-- Page 63 -->
+<a name="63"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page63-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide063.png" alt="background image"/>
+<p style="position:absolute;top:107px;left:189px;white-space:nowrap" class="ft633">h.</p>
+<p style="position:absolute;top:106px;left:204px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:107px;left:216px;white-space:nowrap" class="ft633">upload&#160;</p>
+<p style="position:absolute;top:144px;left:189px;white-space:nowrap" class="ft633">i.</p>
+<p style="position:absolute;top:144px;left:198px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:144px;left:216px;white-space:nowrap" class="ft633">users:readonly&#160;</p>
+<p style="position:absolute;top:182px;left:189px;white-space:nowrap" class="ft633">j.</p>
+<p style="position:absolute;top:181px;left:198px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:182px;left:216px;white-space:nowrap" class="ft633">webdeployments:readonly&#160;</p>
+<p style="position:absolute;top:219px;left:135px;white-space:nowrap" class="ft633">8.</p>
+<p style="position:absolute;top:219px;left:150px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:219px;left:162px;white-space:nowrap" class="ft633">Click&#160;</p>
+<p style="position:absolute;top:219px;left:205px;white-space:nowrap" class="ft6327"><b>Save</b></p>
+<p style="position:absolute;top:219px;left:245px;white-space:nowrap" class="ft6311">.&#160;Genesys&#160;Cloud&#160;creates&#160;a&#160;Client ID&#160;and&#160;a&#160;Client&#160;Secret&#160;(token).</p>
+<p style="position:absolute;top:219px;left:731px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:591px;left:810px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:623px;left:135px;white-space:nowrap" class="ft633">9.</p>
+<p style="position:absolute;top:622px;left:150px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:623px;left:162px;white-space:nowrap" class="ft6311">Copy&#160;your&#160;Client ID&#160;and&#160;navigate&#160;back&#160;to&#160;Salesforce</p>
+<p style="position:absolute;top:623px;left:560px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:660px;left:135px;white-space:nowrap" class="ft633">10.</p>
+<p style="position:absolute;top:660px;left:159px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:660px;left:162px;white-space:nowrap" class="ft633">In Salesforce&#160;navigate&#160;to&#160;Setup &gt;&#160;app manager&#160;&gt;&#160;your&#160;contact&#160;center&#160;app &gt;&#160;Edit&#160;</p>
+<p style="position:absolute;top:698px;left:135px;white-space:nowrap" class="ft633">11.</p>
+<p style="position:absolute;top:697px;left:159px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:698px;left:162px;white-space:nowrap" class="ft6311">On&#160;the&#160;left side&#160;select&#160;Utility&#160;Items&#160;and&#160;add&#160;“CX Cloud,&#160;Digital&#160;and&#160;AI”</p>
+<p style="position:absolute;top:698px;left:696px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:735px;left:189px;white-space:nowrap" class="ft633">a.</p>
+<p style="position:absolute;top:735px;left:204px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:735px;left:216px;white-space:nowrap" class="ft633">Start automatically&#160;</p>
+<p style="position:absolute;top:773px;left:189px;white-space:nowrap" class="ft633">b.</p>
+<p style="position:absolute;top:772px;left:204px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:773px;left:216px;white-space:nowrap" class="ft633">Use&#160;pop-</p>
+<p style="position:absolute;top:773px;left:287px;white-space:nowrap" class="ft6311">up&#160;Auth&#160;YES</p>
+<p style="position:absolute;top:773px;left:380px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:810px;left:189px;white-space:nowrap" class="ft633">c.</p>
+<p style="position:absolute;top:810px;left:204px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:810px;left:216px;white-space:nowrap" class="ft633">Select&#160;GC Region&#160;</p>
+<p style="position:absolute;top:848px;left:189px;white-space:nowrap" class="ft633">d.</p>
+<p style="position:absolute;top:847px;left:204px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:848px;left:216px;white-space:nowrap" class="ft6311">Provide&#160;the&#160;Genesys&#160;Implicit grant&#160;client ID</p>
+<p style="position:absolute;top:848px;left:546px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:885px;left:189px;white-space:nowrap" class="ft633">e.</p>
+<p style="position:absolute;top:885px;left:204px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:885px;left:216px;white-space:nowrap" class="ft6311">Available&#160;presence&#160;status&#160;=&#160;Available</p>
+<p style="position:absolute;top:885px;left:503px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:923px;left:189px;white-space:nowrap" class="ft633">f.</p>
+<p style="position:absolute;top:922px;left:200px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:923px;left:216px;white-space:nowrap" class="ft6311">Available&#160;On&#160;Queue&#160;presence&#160;Status&#160;=&#160;On&#160;Queue</p>
+<p style="position:absolute;top:923px;left:595px;white-space:nowrap" class="ft633">&#160;</p>
+<p style="position:absolute;top:960px;left:189px;white-space:nowrap" class="ft633">g.</p>
+<p style="position:absolute;top:960px;left:203px;white-space:nowrap" class="ft632">&#160;</p>
+<p style="position:absolute;top:960px;left:216px;white-space:nowrap" class="ft6311">Tab&#160;name&#160;format&#160;=&#160;Firstname&#160;Lastname</p>
+<p style="position:absolute;top:960px;left:522px;white-space:nowrap" class="ft633">&#160;</p>
+</div>
+<!-- Page 64 -->
+<a name="64"></a>
+<style type="text/css">
+<!--
+	p {margin: 0; padding: 0;}-->
+</style>
+<div id="page64-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/images/implementation-guide064.png" alt="background image"/>
+<p style="position:absolute;top:792px;left:582px;white-space:nowrap" class="ft643">&#160;</p>
+<p style="position:absolute;top:824px;left:108px;white-space:nowrap" class="ft6417">Step 12</p>
+<p style="position:absolute;top:824px;left:176px;white-space:nowrap" class="ft6423">:&#160;Test&#160;out&#160;Messaging&#160;integration</p>
+<p style="position:absolute;top:824px;left:458px;white-space:nowrap" class="ft6417">&#160;</p>
+<p style="position:absolute;top:860px;left:108px;white-space:nowrap" class="ft6411">You&#160;can&#160;now&#160;route&#160;in&#160;a&#160;chat&#160;and&#160;email&#160;to&#160;ensure&#160;your&#160;records&#160;are&#160;creating&#160;and&#160;displaying&#160;</p>
+<p style="position:absolute;top:885px;left:108px;white-space:nowrap" class="ft643">properly.&#160;</p>
+<p style="position:absolute;top:923px;left:135px;white-space:nowrap" class="ft643">1.</p>
+<p style="position:absolute;top:922px;left:150px;white-space:nowrap" class="ft642">&#160;</p>
+<p style="position:absolute;top:923px;left:162px;white-space:nowrap" class="ft643">Navigate&#160;to&#160;your&#160;contact&#160;center&#160;salesforce&#160;application and&#160;go&#160;on queue&#160;</p>
+<p style="position:absolute;top:948px;left:135px;white-space:nowrap" class="ft643">2.</p>
+<p style="position:absolute;top:948px;left:150px;white-space:nowrap" class="ft642">&#160;</p>
+<p style="position:absolute;top:948px;left:162px;white-space:nowrap" class="ft6413">Select the&#160;CX Cloud,&#160;Digital&#160;and&#160;AI&#160;utility&#160;and&#160;ensure&#160;you&#160;see&#160;your&#160;name,&#160;this&#160;veriﬁes&#160;<br/>authentication,&#160;if&#160;you&#160;do&#160;not see&#160;your&#160;name&#160;verify&#160;conﬁguration&#160;in&#160;prior&#160;step</p>
+<p style="position:absolute;top:974px;left:743px;white-space:nowrap" class="ft643">&#160;</p>
+<p style="position:absolute;top:999px;left:135px;white-space:nowrap" class="ft643">3.</p>
+<p style="position:absolute;top:999px;left:150px;white-space:nowrap" class="ft642">&#160;</p>
+<p style="position:absolute;top:999px;left:162px;white-space:nowrap" class="ft643">Route&#160;a chat&#160;or&#160;email&#160;interaction in&#160;</p>
+</div>
+</main>
+<footer class="page-footer">
+  <nav class="section-nav"><a href="../index.html">Index</a> <span class="sep">|</span> <a href="06-installation-voice.html">Previous</a> <span class="sep">|</span> <a href="08-voice-transcription.html">Next</a> <span class="sep">|</span> <a href="../implementation-guide.html">Full document</a></nav>
+</footer>
+<footer class="site-footer">Confidential <span class="genesys-mark" aria-hidden="true"></span> CX Cloud from Genesys and Salesforce</footer>
+</body>
+</html>
